@@ -78,6 +78,7 @@ MODEL_CONFIG: dict[str, dict] = {
         "label": "Smallest AI Controller v1",
         "colorToken": "chart17",
     },
+    "Sprag Turns": {"key": "sprag-turns", "label": "Sprag Turns", "colorToken": "chart18"},
 }
 
 # Silence-only VAD baseline. It is not a model directory — it lives as the
