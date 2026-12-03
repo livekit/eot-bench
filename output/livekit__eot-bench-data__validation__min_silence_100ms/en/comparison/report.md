@@ -10,7 +10,8 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **13.4%** | **7.5%** |
+| Sprag Turns | 18.2% | **6.7%** |
+| LiveKit Turn Detector v1.1 | **13.4%** | 7.5% |
 | p99lab turn-1 | 19.3% | 8.7% |
 | Cartesia Ink 2 | - | - |
 | JoinIn AI Baton | 26.1% | 13.6% |
@@ -33,7 +34,8 @@
 
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **810 ms** | **414 ms** |
+| Sprag Turns | **731 ms** | 457 ms |
+| LiveKit Turn Detector v1.1 | 810 ms | **414 ms** |
 | p99lab turn-1 | 912 ms | 529 ms |
 | Cartesia Ink 2 | 1027 ms | 968 ms |
 | JoinIn AI Baton | 1111 ms | 749 ms |
@@ -54,6 +56,7 @@
 
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cutoff | 5.0% | Sprag Turns | 0.731 | 5.0% | 95.0% | 0.760 | 0.200 | 3.500 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.810 | 4.9% | 92.8% | 0.490 | 0.600 | 3.500 |
 | Cutoff | 5.0% | p99lab turn-1 | 0.912 | 5.0% | 88.6% | 0.620 | 0.600 | 3.000 |
 | Cutoff | 5.0% | Cartesia Ink 2 | 1.027 | 4.9% | 97.9% | 0.990 | 0.200 | 3.500 |
@@ -69,6 +72,7 @@
 | Cutoff | 5.0% | VAP (silent agent) | 1.724 | 5.0% | 30.6% | 0.290 | 1.000 | 2.000 |
 | Cutoff | 5.0% | OpenAI GPT Realtime 2 | 2.000 | 2.9% | 0.0% | 1.000 | 0.200 | 2.000 |
 | Cutoff | 5.0% | Soniox | 2.000 | 2.9% | 0.0% | 1.000 | 0.200 | 2.000 |
+| Cutoff | 10.0% | Sprag Turns | 0.457 | 9.7% | 94.4% | 0.670 | 0.200 | 2.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.414 | 9.9% | 88.1% | 0.640 | 0.200 | 2.000 |
 | Cutoff | 10.0% | p99lab turn-1 | 0.529 | 9.7% | 87.7% | 0.630 | 0.200 | 2.000 |
 | Cutoff | 10.0% | Cartesia Ink 2 | 0.968 | 7.7% | 95.4% | 0.990 | 0.200 | 1.500 |
@@ -84,6 +88,7 @@
 | Cutoff | 10.0% | VAP (silent agent) | 1.048 | 10.0% | 98.7% | 0.040 | 1.000 | 2.000 |
 | Cutoff | 10.0% | OpenAI GPT Realtime 2 | 0.959 | 9.1% | 87.7% | 0.990 | 0.800 | 2.000 |
 | Cutoff | 10.0% | Soniox | 0.789 | 9.5% | 94.2% | 0.990 | 0.600 | 2.500 |
+| Latency | 300ms | Sprag Turns | 0.299 | 18.2% | 98.7% | 0.440 | 0.200 | 2.500 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.295 | 13.4% | 94.7% | 0.400 | 0.200 | 2.000 |
 | Latency | 300ms | p99lab turn-1 | 0.297 | 19.3% | 97.5% | 0.290 | 0.200 | 2.500 |
 | Latency | 300ms | Cartesia Ink 2 | - | - | - | - | - | - |
@@ -99,6 +104,7 @@
 | Latency | 300ms | VAP (silent agent) | 0.291 | 63.5% | 99.9% | 0.020 | 0.200 | 2.000 |
 | Latency | 300ms | OpenAI GPT Realtime 2 | - | - | - | - | - | - |
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
+| Latency | 600ms | Sprag Turns | 0.598 | 6.7% | 96.4% | 0.710 | 0.200 | 3.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.588 | 7.5% | 92.8% | 0.490 | 0.400 | 3.000 |
 | Latency | 600ms | p99lab turn-1 | 0.591 | 8.7% | 87.7% | 0.630 | 0.200 | 2.500 |
 | Latency | 600ms | Cartesia Ink 2 | - | - | - | - | - | - |
@@ -123,6 +129,7 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- | --- | --- |
+| Sprag Turns | 18.2% | 6.9% | 737 ms | 488 ms |
 | LiveKit Turn Detector v1.1 | **12.4%** | **6.4%** | **700 ms** | **360 ms** |
 | p99lab turn-1 | 19.1% | 8.5% | 878 ms | 520 ms |
 | Cartesia Ink 2 | - | - | 980 ms | 964 ms |
@@ -146,7 +153,8 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **7.8%** | **4.1%** | **462 ms** | **250 ms** |
+| Sprag Turns | 10.8% | **3.3%** | **462 ms** | 322 ms |
+| LiveKit Turn Detector v1.1 | **7.8%** | 4.1% | 462 ms | **250 ms** |
 | p99lab turn-1 | 10.6% | 4.5% | 553 ms | 321 ms |
 | Cartesia Ink 2 | - | - | 1056 ms | 911 ms |
 | JoinIn AI Baton | 12.3% | 4.8% | 577 ms | 350 ms |
@@ -169,7 +177,8 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **19.5%** | **10.8%** | **1096 ms** | **635 ms** |
+| Sprag Turns | 20.0% | **7.9%** | **896 ms** | **495 ms** |
+| LiveKit Turn Detector v1.1 | **19.5%** | 10.8% | 1096 ms | 635 ms |
 | p99lab turn-1 | 28.3% | 13.2% | 1181 ms | 759 ms |
 | Cartesia Ink 2 | - | - | 2500 ms | 979 ms |
 | JoinIn AI Baton | 44.5% | 24.8% | 1689 ms | 1112 ms |
