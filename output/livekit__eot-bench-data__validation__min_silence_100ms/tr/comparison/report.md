@@ -11,6 +11,7 @@
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **12.7%** | **4.7%** |
+| Sprag Turns | 14.3% | 7.2% |
 | LiveKit Turn Detector v1.1-mini | 22.9% | 9.1% |
 | Soniox | - | 9.1% |
 | Inworld SAVA | 39.4% | 18.2% |
@@ -28,6 +29,7 @@
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **574 ms** | **358 ms** |
+| Sprag Turns | 705 ms | 495 ms |
 | LiveKit Turn Detector v1.1-mini | 742 ms | 544 ms |
 | Soniox | 913 ms | 584 ms |
 | Inworld SAVA | 983 ms | 811 ms |
@@ -43,6 +45,7 @@
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.574 | 5.0% | 79.2% | 0.840 | 0.200 | 2.000 |
+| Cutoff | 5.0% | Sprag Turns | 0.705 | 5.0% | 95.2% | 0.610 | 0.600 | 2.500 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1-mini | 0.742 | 5.0% | 84.2% | 0.450 | 0.600 | 1.500 |
 | Cutoff | 5.0% | Soniox | 0.913 | 4.1% | 78.0% | 0.990 | 0.600 | 2.000 |
 | Cutoff | 5.0% | Inworld SAVA | 0.983 | 5.0% | 92.5% | 0.410 | 0.900 | 2.000 |
@@ -52,6 +55,7 @@
 | Cutoff | 5.0% | VAP (silent agent) | 1.120 | 4.7% | 80.5% | 0.090 | 1.000 | 1.500 |
 | Cutoff | 5.0% | Gradium | 1.137 | 5.0% | 75.2% | 0.420 | 1.000 | 1.500 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.357 | 9.6% | 91.2% | 0.560 | 0.200 | 2.000 |
+| Cutoff | 10.0% | Sprag Turns | 0.495 | 9.9% | 89.5% | 0.700 | 0.200 | 2.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1-mini | 0.544 | 9.9% | 57.0% | 0.630 | 0.200 | 1.000 |
 | Cutoff | 10.0% | Soniox | 0.584 | 9.1% | 77.8% | 0.990 | 0.200 | 1.500 |
 | Cutoff | 10.0% | Inworld SAVA | 0.811 | 9.9% | 91.5% | 0.440 | 0.700 | 2.000 |
@@ -61,6 +65,7 @@
 | Cutoff | 10.0% | VAP (silent agent) | 0.819 | 9.9% | 71.2% | 0.090 | 0.700 | 1.000 |
 | Cutoff | 10.0% | Gradium | 0.768 | 9.9% | 86.8% | 0.310 | 0.500 | 1.500 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.299 | 12.7% | 94.5% | 0.380 | 0.200 | 2.000 |
+| Latency | 300ms | Sprag Turns | 0.298 | 14.3% | 97.0% | 0.560 | 0.200 | 2.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1-mini | 0.292 | 22.9% | 88.5% | 0.360 | 0.200 | 1.000 |
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
 | Latency | 300ms | Inworld SAVA | 0.296 | 39.4% | 89.5% | 0.490 | 0.200 | 1.000 |
@@ -70,6 +75,7 @@
 | Latency | 300ms | VAP (silent agent) | 0.293 | 50.4% | 99.5% | 0.020 | 0.200 | 1.500 |
 | Latency | 300ms | Gradium | 0.293 | 48.8% | 99.5% | 0.020 | 0.200 | 1.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.592 | 4.7% | 78.2% | 0.860 | 0.200 | 2.000 |
+| Latency | 600ms | Sprag Turns | 0.600 | 7.2% | 96.0% | 0.600 | 0.500 | 2.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1-mini | 0.589 | 9.1% | 83.0% | 0.460 | 0.300 | 2.000 |
 | Latency | 600ms | Soniox | 0.584 | 9.1% | 77.8% | 0.990 | 0.200 | 1.500 |
 | Latency | 600ms | Inworld SAVA | 0.592 | 18.2% | 91.0% | 0.450 | 0.500 | 1.500 |
