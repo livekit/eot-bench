@@ -87,7 +87,7 @@ class _FakeSession:
         return self.ws
 
 
-def _score(agent_text: str):
+def _score(agent_text: str, **kwargs):
     proto = module._import_proto()
     ws = _FakeWebSocket(proto)
     fake_aiohttp = types.SimpleNamespace(ClientSession=lambda: _FakeSession(ws))
@@ -104,6 +104,7 @@ def _score(agent_text: str):
             3200,
             agent_text=agent_text,
             row_id="turn-1",
+            **kwargs,
         )
     )
     return events, ws.sent
@@ -120,6 +121,76 @@ def test_livekit_turn_detector_adapter_sends_agent_context_and_turn_samples() ->
         context = sent[i - 1].eot_input_chat_context
         assert kinds[i - 1] == "eot_input_chat_context"
         assert [c.text for m in context.messages for c in m.content] == ["How can I help?"]
+
+
+def _sent_audio_and_turn_samples(sent) -> tuple[int, list[int]]:
+    audio_samples = sum(
+        m.input_audio.num_samples for m in sent if m.WhichOneof("message") == "input_audio"
+    )
+    turn_samples = [
+        m.inference_start.turn_samples for m in sent if m.WhichOneof("message") == "inference_start"
+    ]
+    return audio_samples, turn_samples
+
+
+def test_livekit_turn_detector_adapter_skips_audio_before_start_sample() -> None:
+    # The turn starts at 0.25 s, so the 0.5 s and 1.0 s requests see 0.25 s and 0.75 s of it.
+    _, sent = _score("", start_sample=4000)
+
+    assert _sent_audio_and_turn_samples(sent) == (12000, [4000, 12000])
+
+
+def test_livekit_turn_detector_adapter_starts_the_turn_at_the_vad_clip_start(monkeypatch) -> None:
+    import numpy as np
+
+    adapter = LiveKitTurnDetectorAdapter(api_key="key", api_secret="secret")
+    captured = {}
+
+    def vad_clip_start_sample(pcm16):
+        captured["pcm16_samples"] = len(pcm16)
+        return 16000
+
+    async def score_events(*args, **kwargs):
+        captured.update(kwargs)
+        return [{"timestamp": 3.0, "p_eot": 0.9}]
+
+    monkeypatch.setattr(module, "vad_clip_start_sample", vad_clip_start_sample)
+    monkeypatch.setattr(adapter, "_score_events", score_events)
+    row = {
+        "id": "turn-1",
+        "language": "en",
+        "audio": {"array": np.zeros(64000, dtype=np.float32), "sampling_rate": 16000},
+        "silence_spans": [{"start": 3.0, "end": 3.3}],
+    }
+    asyncio.run(adapter.predict_turn(row))
+
+    assert captured["pcm16_samples"] == 64000
+    assert captured["start_sample"] == 16000
+
+
+def test_livekit_turn_detector_adapter_does_not_trim_when_scoring_starts_before_the_clip_start(
+    monkeypatch,
+) -> None:
+    import numpy as np
+
+    adapter = LiveKitTurnDetectorAdapter(api_key="key", api_secret="secret")
+    captured = {}
+
+    async def score_events(*args, **kwargs):
+        captured.update(kwargs)
+        return [{"timestamp": 1.0, "p_eot": 0.9}]
+
+    monkeypatch.setattr(module, "vad_clip_start_sample", lambda pcm16: 16000)
+    monkeypatch.setattr(adapter, "_score_events", score_events)
+    row = {
+        "id": "turn-1",
+        "language": "en",
+        "audio": {"array": np.zeros(64000, dtype=np.float32), "sampling_rate": 16000},
+        "silence_spans": [{"start": 1.0, "end": 1.3}, {"start": 3.0, "end": 3.3}],
+    }
+    asyncio.run(adapter.predict_turn(row))
+
+    assert captured["start_sample"] == 0
 
 
 def test_livekit_turn_detector_adapter_sends_empty_context_without_agent_text() -> None:

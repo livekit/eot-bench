@@ -424,7 +424,12 @@ The LiveKit cloud audio adapter streams each turn to LiveKit Turn Detector v1.1
 point it feeds audio up to that timestamp and issues an explicit inference
 request, so each `p_eot` reflects exactly the causal audio the harness exposes.
 As in the SDK, each request also carries the last assistant message in
-`messages` as agent context and the turn length so far as `turn_samples`. It
+`messages` as agent context and the turn length so far as `turn_samples`. The
+turn starts 0.5 s before the VAD start of speech, as in the SDK: the adapter
+finds the start with the `livekit-local-inference` VAD and the SDK default VAD
+options, and it does not send the audio before `max(0, vad_start - 0.5)`. If
+the first scored timestamp is not after that point, the adapter does not trim
+the turn. It
 never sends the words of the turn under judgement.
 It requires `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET`; set `LIVEKIT_INFERENCE_URL`
 to target a non-default gateway (e.g. `http://localhost:8080/v1` for a local
@@ -702,7 +707,8 @@ UltraVAD currently supports `--batch-size 1` only.
 (`turn-detector-v1-mini` in the SDK) on-device with `livekit-local-inference`
 0.3.0 or later, and raises an error on older releases. For each timestamp it
 feeds the last 2.0 s of the turn and the turn length so far as `turn_samples`,
-as the SDK does.
+as the SDK does. The turn starts at `max(0, vad_start - 0.5)`, the same point as
+for the cloud adapter.
 It parallelizes calls to the public local-inference
 interface with up to 8 worker threads by default. Set
 `LIVEKIT_TURN_DETECTOR_MINI_WORKERS=1` for single-threaded runs, or another positive

@@ -11,6 +11,12 @@ from eot_harness import livekit_turn_detector_mini_adapter as module
 from eot_harness.livekit_turn_detector_mini_adapter import LiveKitTurnDetectorMiniAdapter
 
 
+@pytest.fixture(autouse=True)
+def _no_vad_trim(monkeypatch) -> None:
+    """Start every turn at sample 0 unless a test sets the VAD clip start."""
+    monkeypatch.setattr(module, "vad_clip_start", lambda array, sample_rate: 0.0)
+
+
 class FakeEOT:
     def __init__(self) -> None:
         self.calls: list[np.ndarray] = []
@@ -150,6 +156,31 @@ def test_prepare_pcm16_tail_counts_samples_before_cropping() -> None:
 
     assert total_samples == 7
     np.testing.assert_array_equal(pcm, np.full(3, 16383, dtype=np.int16))
+
+
+def _ramp_item() -> dict:
+    # 2.0 s at 10 Hz. Sample `i` holds `i / 100`, so the PCM values name the samples.
+    array = np.arange(20, dtype=np.float32) / 100.0
+    return {"audio": {"array": array, "sampling_rate": 10}}
+
+
+def test_prepare_pcm16_tail_drops_the_audio_before_the_vad_clip_start(monkeypatch) -> None:
+    # The turn starts at 0.7 s, so it is samples 7..19.
+    monkeypatch.setattr(module, "vad_clip_start", lambda array, sample_rate: 0.7)
+
+    pcm, turn_samples = module._prepare_pcm16_tail(_ramp_item(), sample_rate=10, max_samples=100)
+
+    assert turn_samples == 13
+    np.testing.assert_array_equal(pcm, module._float_audio_to_pcm16(np.arange(7, 20) / 100.0))
+
+
+def test_prepare_pcm16_tail_crops_the_window_after_the_vad_trim(monkeypatch) -> None:
+    monkeypatch.setattr(module, "vad_clip_start", lambda array, sample_rate: 0.7)
+
+    pcm, turn_samples = module._prepare_pcm16_tail(_ramp_item(), sample_rate=10, max_samples=3)
+
+    assert turn_samples == 13
+    np.testing.assert_array_equal(pcm, module._float_audio_to_pcm16(np.arange(17, 20) / 100.0))
 
 
 def _install_fake_local_inference(monkeypatch, *, max_samples: int) -> None:

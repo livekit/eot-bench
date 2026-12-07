@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import os
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -10,6 +11,7 @@ import numpy as np
 
 from .languages import supports_any_benchmark_language
 from .streaming_stt import SAMPLE_RATE, resample_audio
+from .vad_start import vad_clip_start
 
 LIVEKIT_TURN_DETECTOR_MINI_MODEL_ID = "turn-detector-v1.1-mini"
 LIVEKIT_TURN_DETECTOR_MINI_LOCAL_REVISION = "livekit-local-inference"
@@ -17,6 +19,7 @@ LIVEKIT_TURN_DETECTOR_MINI_AUDIO_SEC = 2.0
 LIVEKIT_LOCAL_INFERENCE_PACKAGE = "livekit-local-inference"
 LIVEKIT_TURN_DETECTOR_MINI_WORKERS_ENV = "LIVEKIT_TURN_DETECTOR_MINI_WORKERS"
 LIVEKIT_TURN_DETECTOR_MINI_MAX_DEFAULT_WORKERS = 8
+_EPS = 1e-6
 
 
 class LiveKitTurnDetectorMiniAdapter:
@@ -24,7 +27,8 @@ class LiveKitTurnDetectorMiniAdapter:
 
     The model reads the last 2.0 s of the turn plus the turn length so far
     (`turn_samples`), so the harness passes the whole causal prefix of the turn
-    and the adapter crops the window itself.
+    and the adapter crops the window itself. As in the SDK, the
+    turn starts 0.5 s before the VAD start of speech.
     """
 
     display_name = "LiveKit Turn Detector v1.1-mini"
@@ -124,7 +128,10 @@ def _resolve_num_workers(num_workers: int | None) -> int:
 def _prepare_pcm16_tail(
     item: dict[str, Any], *, sample_rate: int, max_samples: int
 ) -> tuple[np.ndarray, int]:
-    """Return the last `max_samples` of the audio as PCM16 and the full audio length in samples."""
+    """Return the last `max_samples` of the turn as PCM16 and the turn length in samples.
+
+    The turn starts at `max(0, vad_start - 0.5 s)`; the audio before it is dropped.
+    """
     audio = item.get("audio") or {}
     arr = np.asarray(audio["array"], dtype=np.float32)
     if arr.ndim == 2:
@@ -135,6 +142,10 @@ def _prepare_pcm16_tail(
     input_sample_rate = int(audio["sampling_rate"])
     if input_sample_rate != sample_rate:
         arr = resample_audio(arr, input_sample_rate, sample_rate)
+
+    clip_start = vad_clip_start(arr, sample_rate)
+    if clip_start > 0:
+        arr = arr[int(math.floor(clip_start * sample_rate + _EPS)) :]
 
     total_samples = int(arr.size)
     if max_samples > 0:

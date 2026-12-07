@@ -10,7 +10,8 @@ cloud error or timeout is a hard failure rather than a silent local fallback.
 Like the SDK's cloud transport, each request carries the last assistant message
 of ``row["messages"]`` as agent context and the turn length so far as
 ``turn_samples``. The audio starts at the turn start, so the turn length is the
-audio sent so far.
+audio sent so far. As in the SDK, the turn starts 0.5 s before the VAD
+start of speech, and the adapter does not send the audio before that point.
 
 Run it through the streaming command, e.g.::
 
@@ -31,6 +32,8 @@ import math
 import os
 from typing import Any
 
+import numpy as np
+
 from .io import DEFAULT_INFERENCE_INTERVAL, DEFAULT_MIN_SILENCE, _time_grid
 from .languages import supports_any_benchmark_language, supports_language_code
 from .streaming_stt import (
@@ -39,6 +42,7 @@ from .streaming_stt import (
     chunk_size_bytes,
     prepare_pcm16_audio,
 )
+from .vad_start import vad_clip_start_sample
 
 # Names the run (adapter_id and run directory) only: the gateway serves one EOT
 # model and takes no model parameter.
@@ -146,7 +150,13 @@ class LiveKitTurnDetectorAdapter:
         agent_text = _last_assistant_text(row.get("messages"))
         pcm_bytes, audio_sec = prepare_pcm16_audio(row, sample_rate=SAMPLE_RATE)
         total_samples = len(pcm_bytes) // 2
+        start_sample = vad_clip_start_sample(np.frombuffer(pcm_bytes, dtype="<i2"))
         query_timestamps = self._query_timestamps(row, inference_interval)
+        # The VAD can find speech only after the first scored timestamp. Then the
+        # trimmed turn is empty at that timestamp and the gateway never answers,
+        # so the turn is not trimmed.
+        if query_timestamps and int(math.floor(query_timestamps[0] * SAMPLE_RATE + _EPS)) <= start_sample:
+            start_sample = 0
         chunk_size = chunk_size_bytes(sample_rate=SAMPLE_RATE, chunk_ms=self.chunk_ms)
 
         events: list[dict[str, Any]] = []
@@ -164,6 +174,7 @@ class LiveKitTurnDetectorAdapter:
                     chunk_size,
                     agent_text=agent_text,
                     row_id=row["id"],
+                    start_sample=start_sample,
                 )
                 break
             except Exception as exc:
@@ -200,6 +211,7 @@ class LiveKitTurnDetectorAdapter:
         *,
         agent_text: str,
         row_id: Any,
+        start_sample: int = 0,
     ) -> list[dict[str, Any]]:
         events: list[dict[str, Any]] = []
         chat_context = _chat_context_message(proto, agent_text)
@@ -219,7 +231,8 @@ class LiveKitTurnDetectorAdapter:
                     ),
                 )
 
-                sent_samples = 0
+                # The turn starts at `start_sample`; earlier audio is never sent.
+                sent_samples = start_sample
                 for index, timestamp in enumerate(query_timestamps):
                     target = min(
                         total_samples, int(math.floor(timestamp * SAMPLE_RATE + _EPS))
@@ -236,7 +249,8 @@ class LiveKitTurnDetectorAdapter:
                         ws,
                         proto.ClientMessage(
                             inference_start=proto.InferenceStart(
-                                request_id=request_id, turn_samples=sent_samples
+                                request_id=request_id,
+                                turn_samples=sent_samples - start_sample,
                             )
                         ),
                     )
