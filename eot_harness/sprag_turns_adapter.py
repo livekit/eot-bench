@@ -1,8 +1,8 @@
-"""Streaming adapter for Sprag Turns in client turn detection mode.
+"""Streaming adapter for Sprag Turns in manual mode.
 
 For each scored silence-span grid point the adapter streams the turn's audio up to that timestamp and sends a
 ``reading.request``, so every ``p(eot)`` reflects exactly the causal audio the harness exposes and the grid points
-are the harness's own, not the server VAD's. The session opens with ``turn_detection: null``, so the server runs no
+are the harness's own, not the server VAD's. The session opens with ``mode: "manual"``, so the server runs no
 VAD or reading policy of its own; it answers each request with ``reading.result`` or ``reading.failed``. The agent's
 last message is sent once as context. A failed reading, a dropped socket or a 5xx/408 handshake retries the whole
 turn on a fresh session; a 429 gets a longer, exponential budget.
@@ -36,7 +36,7 @@ DEFAULT_MAX_RETRIES = 3
 DEFAULT_RETRY_BACKOFF = 1.0
 DEFAULT_CAPACITY_RETRIES = 12
 CAPACITY_BACKOFF_CAP = 60.0
-SESSION_CONFIG = {"turn_detection": None}
+SESSION_CONFIG = {"mode": "manual"}
 _TRANSIENT_STATUS = (408, 429, 500, 502, 503, 504)
 _EPS = 1e-6
 

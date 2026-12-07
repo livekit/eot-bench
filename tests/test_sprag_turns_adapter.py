@@ -17,7 +17,7 @@ from eot_harness.sprag_turns_adapter import (
 
 
 class FakeTurnsServer:
-    """A /v1/turns double in client turn detection mode: answers each reading.request on the audio received."""
+    """A /v1/turns double in manual mode: answers each reading.request on the audio received."""
 
     def __init__(self, probabilities=None, *, fail_first=None, refuse=False):
         self.probabilities = list(probabilities) if probabilities is not None else None
@@ -157,11 +157,11 @@ def test_query_timestamps_are_the_harness_grid_of_every_long_enough_silence_span
 # ---- replay against a fake server ---------------------------------------------------
 
 
-def test_the_session_uses_client_turn_detection():
+def test_the_session_uses_manual_mode():
     server = FakeTurnsServer()
     _replay(server)
     assert server.messages[0] == {"type": "session.update", "session": SESSION_CONFIG}
-    assert SESSION_CONFIG == {"turn_detection": None}
+    assert SESSION_CONFIG == {"mode": "manual"}
 
 
 def test_request_carries_model_and_key():
