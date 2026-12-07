@@ -878,8 +878,8 @@ with `revision=None` in the adapter constructor.
 
 `SpragTurnsAdapter` scores with Sprag Turns, a hosted end-of-turn model served
 over a WebSocket (`wss://api.sprag.ai/v1/turns`, model `sprag-turns`). The
-adapter supports all 14 benchmark languages. The session uses client turn
-detection (`turn_detection: null`), so the server runs no voice activity
+adapter supports all 14 benchmark languages. The session uses manual mode
+(`mode: "manual"`), so the server runs no voice activity
 detection or reading schedule of its own. For each grid point the harness
 scores, the adapter streams the turn's 16 kHz PCM16 audio up to that timestamp,
 in 100 ms chunks, and sends a `reading.request`; the `probability` in the
