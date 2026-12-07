@@ -1,0 +1,31 @@
+README.md
+  s_3eb295abcabd4b::t_0d425e9bf58b2d 427-432,710-711
+eot_harness/livekit_turn_detector_adapter.py
+  s_3eb295abcabd4b::t_d7a5215f5e1d37 13-14,35-36,45,153,155-159,177,214,234-235,252-253
+eot_harness/livekit_turn_detector_mini_adapter.py
+  s_3eb295abcabd4b::t_fc1250396ab2d0 3,14,22,30-31,131-134,146-149
+eot_harness/vad_start.py
+  s_3eb295abcabd4b::t_63e83a3b357c48 1-77
+tests/test_livekit_turn_detector_adapter.py
+  s_3eb295abcabd4b::t_96e038a19638e1 90,107,126-195
+tests/test_livekit_turn_detector_mini_adapter.py
+  s_3eb295abcabd4b::t_3057e18d89b1e5 14-19,161-185
+tests/test_vad_start.py
+  s_3eb295abcabd4b::t_efcda8d75b9b7b 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eda66ea1005603f82620ed82a523e53afa5dab76",
+  "prompts": {},
+  "sessions": {
+    "s_3eb295abcabd4b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_3eb295abcabd4b",
+        "model": "unknown"
+      },
+      "human_author": "Chenghao Mou <chenghao.mou@livekit.io>"
+    }
+  }
+}
