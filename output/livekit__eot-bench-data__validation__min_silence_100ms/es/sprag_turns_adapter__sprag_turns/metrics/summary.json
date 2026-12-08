@@ -1,6 +1,6 @@
 {
-  "auc": 0.9785960410557186,
-  "ap": 0.9620423359451291,
+  "auc": 0.9784090909090909,
+  "ap": 0.9616250619283577,
   "n_spans": 1082,
   "n_hold_spans": 682,
   "n_eot_spans": 400,
@@ -15,7 +15,7 @@
       "cutoff_budget": 0.02,
       "threshold": 0.8,
       "cutoff_rate": 0.01906158357771261,
-      "mean_latency": 0.93510094,
+      "mean_latency": 0.93360094,
       "timeout_rate": 0.1375,
       "detect_rate": 0.8625,
       "action_delay": 0.7,
@@ -25,12 +25,12 @@
     },
     "5pct": {
       "cutoff_budget": 0.05,
-      "threshold": 0.59,
+      "threshold": 0.71,
       "cutoff_rate": 0.04985337243401759,
-      "mean_latency": 0.6396914074999998,
-      "timeout_rate": 0.0175,
-      "detect_rate": 0.9825,
-      "action_delay": 0.6,
+      "mean_latency": 0.6403234375,
+      "timeout_rate": 0.055,
+      "detect_rate": 0.945,
+      "action_delay": 0.5,
       "timeout": 2.0,
       "score_point_s": null,
       "score_mode": "max"
@@ -39,7 +39,7 @@
       "cutoff_budget": 0.1,
       "threshold": 0.69,
       "cutoff_rate": 0.09970674486803519,
-      "mean_latency": 0.38029875250000006,
+      "mean_latency": 0.3838237525,
       "timeout_rate": 0.0425,
       "detect_rate": 0.9575,
       "action_delay": 0.2,
@@ -48,7 +48,7 @@
       "score_mode": "max"
     }
   },
-  "mean_frontier_latency_0_10": 0.7512434914603963,
+  "mean_frontier_latency_0_10": 0.748622462747525,
   "score_mode": "max",
   "score_point_s": null,
   "min_hold_span_duration": 0.2,

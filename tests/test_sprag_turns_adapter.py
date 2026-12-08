@@ -92,7 +92,7 @@ def _replay(server: FakeTurnsServer, row=None, **adapter_kw):
         async with websockets.serve(server.handle, "127.0.0.1", 0) as srv:
             port = srv.sockets[0].getsockname()[1]
             adapter = SpragTurnsAdapter(
-                url=f"ws://127.0.0.1:{port}/v1/turns", chunk_ms=20, retry_backoff=0.0, **adapter_kw
+                url=f"ws://127.0.0.1:{port}/v1/turns", chunk_ms=20, **adapter_kw
             )
             return await adapter.predict_turn(row or _row())
 
@@ -128,9 +128,6 @@ def test_constructor_validation():
         {"model": ""},
         {"chunk_ms": 0},
         {"concurrency": 0},
-        {"predict_timeout": 0},
-        {"max_retries": -1},
-        {"retry_backoff": -1},
     ):
         with pytest.raises(ValueError):
             SpragTurnsAdapter(**kwargs)
@@ -201,16 +198,10 @@ def test_readings_become_prediction_rows_at_the_grid_points():
     assert result["audio_sec"] == pytest.approx(1.0)
 
 
-def test_a_failed_reading_retries_the_turn_on_a_fresh_session():
-    server = FakeTurnsServer(fail_first="reading_failed")
-    result = _replay(server)
-    assert server.sessions == 2
-    assert len(result["events"]) == len(query_timestamps(_row(), 0.1))
-
-
-def test_a_reading_refused_for_its_request_raises_without_retrying():
-    server = FakeTurnsServer(fail_first="insufficient_audio")
-    with pytest.raises(ReadingError, match="insufficient_audio"):
+@pytest.mark.parametrize("code", ["reading_failed", "insufficient_audio"])
+def test_a_failed_reading_fails_the_turn_without_retrying(code):
+    server = FakeTurnsServer(fail_first=code)
+    with pytest.raises(ReadingError, match=code):
         _replay(server)
     assert server.sessions == 1
 
