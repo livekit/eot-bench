@@ -84,7 +84,7 @@ latency budget (best first). Lower is better on every metric:
 | Model | False cutoffs @ 300 ms | False cutoffs @ 600 ms | Latency @ 5% cutoff | Latency @ 10% cutoff |
 | --- | ---: | ---: | ---: | ---: |
 | **LiveKit Turn Detector v1.1** | **13.4%** | 7.5% | 810 ms | **414 ms** |
-| Sprag Turns | 19.0% | **6.8%** | **729 ms** | 455 ms |
+| Sprag Turns | 19.0% | **6.8%** | **730 ms** | 457 ms |
 | p99lab turn-1 | 19.3% | 8.7% | 912 ms | 529 ms |
 | Deepgram Flux | 22.3% | 13.5% | 1409 ms | 826 ms |
 | LiveKit Turn Detector v1.1-mini | 25.6% | 12.9% | 1124 ms | 738 ms |
@@ -878,15 +878,13 @@ with `revision=None` in the adapter constructor.
 
 `SpragTurnsAdapter` scores with Sprag Turns, a hosted end-of-turn model served
 over a WebSocket (`wss://api.sprag.ai/v1/turns`, model `sprag-turns`). The
-adapter supports all 14 benchmark languages. The session uses manual mode
-(`mode: "manual"`), so the server runs no voice activity
-detection or reading schedule of its own. For each grid point the harness
-scores, the adapter streams the turn's 16 kHz PCM16 audio up to that timestamp,
-in 100 ms chunks, and sends a `reading.request`; the `probability` in the
-matching `reading.result` is the harness's `p_eot` at that point. Every score
-therefore reflects exactly the causal audio up to its grid point. A failed
-reading or dropped connection retries the turn on a new session. The adapter
-sends the last assistant message from `messages` as context. Metrics sweep the full score trace; the adapter does not set a fixed `score_point`.
+adapter supports all 14 benchmark languages. `SpragTurnsAdapter` opens each
+session in manual mode, scoring each grid point from the harness. Audio is
+streamed in chunks up to 100 ms long, with a `reading.request` on the scored
+grid points and corresponding `probability` reading from `reading.result`. It
+sends the last assistant message from `messages` as agent context, never the
+words of the turn under judgement. Metrics sweep the full score trace; the
+adapter does not set a fixed `score_point`.
 
 The committed validation run covers all 14 languages: 186,166 prediction
 points across 7,342 turns, with no skipped turns, run against the public
@@ -906,9 +904,9 @@ eot-harness predict-streaming \
   --output-dir output
 ```
 
-Use `--name all` to evaluate all benchmark languages. Audio is sent as fast as
-the readings return, not in real time; the committed run of 7,342 turns took
-34 minutes at 10 concurrent sessions.
+Use `--name all` to evaluate all benchmark languages. Audio is streamed faster
+than real time with the committed run of 7,342 turns taking 29 minutes at 10
+concurrent sessions.
 
 <details>
 <summary><b>Modal Batch Prediction</b></summary>
