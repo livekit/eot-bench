@@ -83,7 +83,8 @@ latency budget (best first). Lower is better on every metric:
 
 | Model | False cutoffs @ 300 ms | False cutoffs @ 600 ms | Latency @ 5% cutoff | Latency @ 10% cutoff |
 | --- | ---: | ---: | ---: | ---: |
-| **LiveKit Turn Detector v1.1** | **13.4%** | **7.5%** | **810 ms** | **414 ms** |
+| **LiveKit Turn Detector v1.1** | **13.4%** | 7.5% | 810 ms | **414 ms** |
+| Sprag Turns | 19.0% | **6.8%** | **730 ms** | 457 ms |
 | p99lab turn-1 | 19.3% | 8.7% | 912 ms | 529 ms |
 | Deepgram Flux | 22.3% | 13.5% | 1409 ms | 826 ms |
 | LiveKit Turn Detector v1.1-mini | 25.6% | 12.9% | 1124 ms | 738 ms |
@@ -144,7 +145,8 @@ See [Evaluation Model](#evaluation-model) for the full methodology.
 - Batch and streaming adapter interfaces for local models and provider APIs,
   with reference adapters for LiveKit Turn Detector v1.1 / v1.1-mini, Deepgram Flux,
   AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Soniox, OpenAI GPT
-  Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini, and Inworld SAVA.
+  Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini, Inworld SAVA,
+  and Sprag Turns.
 - Reproducible prediction artifacts, policy-sweep metrics, Pareto frontiers,
   operating-point tables, and multilingual heatmaps committed under `output/`.
 - CLI commands for running a new adapter against one language or every supported
@@ -326,6 +328,7 @@ GRADIUM_API_KEY=...
 BATON_API_KEY=...
 # Optional: override the Baton endpoint (e.g. a local server).
 # BATON_BASE_URL=https://baton.joinin.ai
+SPRAG_API_KEY=...
 ```
 
 <details>
@@ -656,6 +659,7 @@ Built-in adapter examples:
 - `eot_harness.openai_realtime_adapter:OpenAIRealtime2Adapter`
 - `eot_harness.gradium_adapter:GradiumStreamingAdapter`
 - `eot_harness.baton_adapter:BatonAdapter`
+- `eot_harness.sprag_turns_adapter:SpragTurnsAdapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1MiniAdapter`
 - `eot_harness.inworld_sava_adapter:InworldSavaAdapter`
@@ -689,6 +693,9 @@ judgement, and receives the full `p_eot` grid for the turn in one response.
 Scores are read at the 0.2s silence point, the same basis as the LiveKit and
 SmartTurn adapters. It requires `BATON_API_KEY` and targets
 `https://baton.joinin.ai` by default; set `BATON_BASE_URL` to override.
+
+`SpragTurnsAdapter` scores each turn with the hosted Sprag Turns model; see
+[Sprag Turns](#sprag-turns).
 
 `P99LabTurn1Adapter` and `P99LabTurn1MiniAdapter` score each prediction with
 the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-1-and-turn-1-mini).
@@ -872,6 +879,40 @@ The first run downloads the weights (51 MB). CUDA is used when available;
 otherwise inference runs on the CPU. Use `--name all` to evaluate all benchmark
 languages. To run without downloads, pass a local weights file as `model_id`
 with `revision=None` in the adapter constructor.
+
+### Sprag Turns
+
+`SpragTurnsAdapter` scores with Sprag Turns, a hosted end-of-turn model served
+over a WebSocket (`wss://api.sprag.ai/v1/turns`, model `sprag-turns`). The
+adapter supports all 14 benchmark languages. `SpragTurnsAdapter` opens each
+session in manual mode, scoring each grid point from the harness. Audio is
+streamed in chunks up to 100 ms long, with a `reading.request` on the scored
+grid points and corresponding `probability` reading from `reading.result`. It
+sends the last assistant message from `messages` as agent context, never the
+words of the turn under judgement. Metrics sweep the full score trace; the
+adapter does not set a fixed `score_point`.
+
+The committed validation run covers all 14 languages: 186,166 prediction
+points across 7,342 turns, with no skipped turns, run against the public
+endpoint with 10 concurrent sessions. It uses dataset revision
+`ae834af9e9bddf73d1f550c190aaeb99bf31f523`. See the [English comparison](output/livekit__eot-bench-data__validation__min_silence_100ms/en/comparison/report.md)
+and [language comparison](output/livekit__eot-bench-data__validation__min_silence_100ms/language_comparison/report.md).
+
+The adapter requires `SPRAG_API_KEY`. Run English predictions:
+
+```bash
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data \
+  --name en \
+  --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.sprag_turns_adapter:SpragTurnsAdapter \
+  --output-dir output
+```
+
+Use `--name all` to evaluate all benchmark languages. Audio is streamed faster
+than real time with the committed run of 7,342 turns taking 29 minutes at 10
+concurrent sessions.
 
 <details>
 <summary><b>Modal Batch Prediction</b></summary>
