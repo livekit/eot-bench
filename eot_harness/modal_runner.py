@@ -132,6 +132,19 @@ P99LAB_IMAGE = (
     .add_local_python_source("eot_harness", ignore=_ignore_local_python_source)
 )
 
+ISSEN_EOT_IMAGE = (
+    modal.Image.debian_slim(python_version="3.11")
+    .pip_install(
+        *COMMON_PACKAGES,
+        "accelerate==1.12.0",
+        "torch==2.7.0",
+        "transformers==4.57.6",
+    )
+    # ISSEN-EOT needs only the Qwen3-ASR model code from qwen-asr, not its inference toolkit.
+    .pip_install("qwen-asr==0.0.6", extra_options="--no-deps")
+    .add_local_python_source("eot_harness", ignore=_ignore_local_python_source)
+)
+
 HF_VOLUME = modal.Volume.from_name("eot-harness-hf-cache", create_if_missing=True)
 VOLUMES = {
     "/root/.cache/huggingface": HF_VOLUME,
@@ -165,12 +178,18 @@ def predict_remote_p99lab(config: dict[str, Any]) -> dict[str, Any]:
     return _predict_remote_impl(config)
 
 
+@app.function(image=ISSEN_EOT_IMAGE, gpu="L4", volumes=VOLUMES, timeout=4 * 60 * 60)
+def predict_remote_issen_eot(config: dict[str, Any]) -> dict[str, Any]:
+    return _predict_remote_impl(config)
+
+
 REMOTE_PRESETS = {
     "default": predict_remote_default,
     "audio": predict_remote_audio,
     "ultravad": predict_remote_ultravad,
     "vap": predict_remote_vap,
     "p99lab": predict_remote_p99lab,
+    "issen_eot": predict_remote_issen_eot,
 }
 
 
