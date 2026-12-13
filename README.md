@@ -143,7 +143,7 @@ See [Evaluation Model](#evaluation-model) for the full methodology.
   real human-to-agent turns with audio and text context in 14 languages.
 - Batch and streaming adapter interfaces for local models and provider APIs,
   with reference adapters for LiveKit Turn Detector v1.1 / v1.1-mini, Deepgram Flux,
-  AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Soniox, OpenAI GPT
+  AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Smallest AI Controller v1, Soniox, OpenAI GPT
   Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini, and Inworld SAVA.
 - Reproducible prediction artifacts, policy-sweep metrics, Pareto frontiers,
   operating-point tables, and multilingual heatmaps committed under `output/`.
@@ -326,6 +326,9 @@ GRADIUM_API_KEY=...
 BATON_API_KEY=...
 # Optional: override the Baton endpoint (e.g. a local server).
 # BATON_BASE_URL=https://baton.joinin.ai
+# Smallest AI Controller v1: the key and the endpoint are both issued by smallest.ai.
+SMALLEST_TURN_API_KEY=...
+SMALLEST_TURN_BASE_URL=...
 ```
 
 <details>
@@ -457,7 +460,8 @@ Streaming API adapters require their provider-specific credentials in
 `eot_harness/.env`, such as `LIVEKIT_API_KEY`/`LIVEKIT_API_SECRET`,
 `DEEPGRAM_API_KEY`, `ASSEMBLYAI_API_KEY`,
 `CARTESIA_API_KEY`, `SONIOX_API_KEY`, `XAI_API_KEY`, `SPEECHMATICS_API_KEY`,
-`OPENAI_API_KEY`, `GRADIUM_API_KEY`, or `BATON_API_KEY`.
+`OPENAI_API_KEY`, `GRADIUM_API_KEY`, `BATON_API_KEY`, or `SMALLEST_TURN_API_KEY`
+(with `SMALLEST_TURN_BASE_URL`).
 The AssemblyAI adapter also accepts `ASSEMBLY_API_KEY` and `ASSEMBLY_AI_KEY` as
 local aliases.
 
@@ -656,6 +660,7 @@ Built-in adapter examples:
 - `eot_harness.openai_realtime_adapter:OpenAIRealtime2Adapter`
 - `eot_harness.gradium_adapter:GradiumStreamingAdapter`
 - `eot_harness.baton_adapter:BatonAdapter`
+- `eot_harness.smallest_turn_adapter:SmallestTurnAdapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1MiniAdapter`
 - `eot_harness.inworld_sava_adapter:InworldSavaAdapter`
@@ -689,6 +694,14 @@ judgement, and receives the full `p_eot` grid for the turn in one response.
 Scores are read at the 0.2s silence point, the same basis as the LiveKit and
 SmartTurn adapters. It requires `BATON_API_KEY` and targets
 `https://baton.joinin.ai` by default; set `BATON_BASE_URL` to override.
+
+`SmallestTurnAdapter` scores each turn with one stateless
+`POST /v1/turn-taking/eot` to Smallest AI Controller v1, smallest.ai's hosted
+end-of-turn model. It sends the turn's audio (16kHz PCM16) and its language,
+and nothing else, and receives time-stamped end-of-turn scores, each depending
+only on the audio up to its own time. No score point is set, so the metrics
+sweep the full score trace. It requires `SMALLEST_TURN_API_KEY` and
+`SMALLEST_TURN_BASE_URL`, both issued by smallest.ai.
 
 `P99LabTurn1Adapter` and `P99LabTurn1MiniAdapter` score each prediction with
 the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-1-and-turn-1-mini).
