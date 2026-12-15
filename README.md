@@ -150,6 +150,12 @@ See [Evaluation Model](#evaluation-model) for the full methodology.
 - CLI commands for running a new adapter against one language or every supported
   dataset language, plus a Modal runner for scaled batch jobs.
 
+## Add your model
+
+To put a model on the benchmark, open a pull request that adds an adapter for
+it. [CONTRIBUTING.md](CONTRIBUTING.md) lists what the pull request needs and how
+to share a test key for a hosted model.
+
 ## Quick Start
 
 From the repo root:
