@@ -84,6 +84,7 @@ def test_select_remote_preset_honors_config_override() -> None:
     assert _select_remote_preset({}, "default") == "default"
     assert _select_remote_preset({"modal_preset": "audio"}, "default") == "audio"
     assert _select_remote_preset({"modal_preset": "vap"}, "default") == "vap"
+    assert _select_remote_preset({"modal_preset": "issen_eot"}, "default") == "issen_eot"
 
     with pytest.raises(ValueError, match="unknown Modal preset"):
         _select_remote_preset({}, "missing")
