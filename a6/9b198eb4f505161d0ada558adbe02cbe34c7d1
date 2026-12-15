@@ -1,0 +1,21 @@
+CONTRIBUTING.md
+  s_27ead277e4ef27::t_623611ebf0f556 1-118
+README.md
+  s_27ead277e4ef27::t_eb4b856b07052c 153-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a69b198eb4f505161d0ada558adbe02cbe34c7d1",
+  "prompts": {},
+  "sessions": {
+    "s_27ead277e4ef27": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_27ead277e4ef27",
+        "model": "unknown"
+      },
+      "human_author": "Chenghao Mou <chenghao.mou@livekit.io>"
+    }
+  }
+}
