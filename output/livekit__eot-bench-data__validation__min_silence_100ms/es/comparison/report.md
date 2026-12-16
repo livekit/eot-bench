@@ -11,6 +11,7 @@
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **10.4%** | **4.7%** |
+| Sprag Turns | 12.8% | 5.9% |
 | LiveKit Turn Detector v1.1-mini | 18.2% | 8.2% |
 | Soniox | - | 11.4% |
 | Cartesia Ink 2 | - | 9.1% |
@@ -31,6 +32,7 @@
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **528 ms** | **301 ms** |
+| Sprag Turns | 640 ms | 384 ms |
 | LiveKit Turn Detector v1.1-mini | 722 ms | 502 ms |
 | Soniox | 800 ms | 611 ms |
 | Cartesia Ink 2 | 808 ms | 545 ms |
@@ -49,6 +51,7 @@
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.528 | 5.0% | 92.0% | 0.490 | 0.400 | 2.000 |
+| Cutoff | 5.0% | Sprag Turns | 0.640 | 5.0% | 94.5% | 0.710 | 0.500 | 2.000 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1-mini | 0.723 | 5.0% | 91.2% | 0.400 | 0.600 | 2.000 |
 | Cutoff | 5.0% | Soniox | 0.800 | 5.0% | 75.8% | 0.990 | 0.400 | 2.000 |
 | Cutoff | 5.0% | Cartesia Ink 2 | 0.808 | 5.0% | 93.0% | 0.990 | 0.600 | 3.000 |
@@ -61,6 +64,7 @@
 | Cutoff | 5.0% | OpenAI GPT Realtime 2 | 1.044 | 4.8% | 91.2% | 0.990 | 1.000 | 1.500 |
 | Cutoff | 5.0% | VAP (silent agent) | 1.067 | 5.0% | 90.2% | 0.070 | 1.000 | 1.500 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.301 | 9.8% | 92.2% | 0.480 | 0.200 | 1.500 |
+| Cutoff | 10.0% | Sprag Turns | 0.384 | 10.0% | 95.8% | 0.690 | 0.200 | 2.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1-mini | 0.502 | 9.8% | 76.8% | 0.530 | 0.200 | 1.500 |
 | Cutoff | 10.0% | Soniox | 0.611 | 7.5% | 75.8% | 0.990 | 0.200 | 1.500 |
 | Cutoff | 10.0% | Cartesia Ink 2 | 0.545 | 9.2% | 93.0% | 0.990 | 0.200 | 2.000 |
@@ -73,6 +77,7 @@
 | Cutoff | 10.0% | OpenAI GPT Realtime 2 | 0.755 | 10.0% | 91.2% | 0.990 | 0.600 | 2.000 |
 | Cutoff | 10.0% | VAP (silent agent) | 0.841 | 9.5% | 90.2% | 0.070 | 0.700 | 1.500 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.298 | 10.4% | 92.5% | 0.450 | 0.200 | 1.500 |
+| Latency | 300ms | Sprag Turns | 0.299 | 12.8% | 98.0% | 0.600 | 0.200 | 2.500 |
 | Latency | 300ms | LiveKit Turn Detector v1.1-mini | 0.294 | 18.2% | 92.8% | 0.380 | 0.200 | 1.500 |
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
 | Latency | 300ms | Cartesia Ink 2 | - | - | - | - | - | - |
@@ -85,6 +90,7 @@
 | Latency | 300ms | OpenAI GPT Realtime 2 | - | - | - | - | - | - |
 | Latency | 300ms | VAP (silent agent) | 0.262 | 52.6% | 99.2% | 0.020 | 0.200 | 1.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.580 | 4.7% | 88.8% | 0.540 | 0.400 | 2.000 |
+| Latency | 600ms | Sprag Turns | 0.599 | 5.9% | 92.8% | 0.730 | 0.400 | 2.000 |
 | Latency | 600ms | LiveKit Turn Detector v1.1-mini | 0.592 | 8.2% | 88.0% | 0.440 | 0.400 | 2.000 |
 | Latency | 600ms | Soniox | 0.557 | 11.4% | 75.8% | 0.990 | 0.400 | 1.000 |
 | Latency | 600ms | Cartesia Ink 2 | 0.567 | 9.1% | 93.0% | 0.990 | 0.300 | 2.000 |
