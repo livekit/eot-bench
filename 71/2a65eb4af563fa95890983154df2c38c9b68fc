@@ -1,0 +1,141 @@
+output/livekit__eot-bench-data__validation__min_silence_100ms/fr/comparison/report.md
+  s_59e003195cce54::t_5474fcc9cf79d6 13,15-16,34-35,37,53,66,79,92
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_20b5580db41872 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/id/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_1eb4375dbead25 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/ko/comparison/report.md
+  s_59e003195cce54::t_8d7ec40abf2926 15,33,49,59,69,79
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/comparison/report.md
+  s_59e003195cce54::t_ca54f397ed9205 15,39,61,77,93,109,134,158,182
+output/livekit__eot-bench-data__validation__min_silence_100ms/id/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_884d6011a6cc2e 1-42
+site/src/index.css
+  s_59e003195cce54::t_d647122e6a982a 87,122,158,192
+output/livekit__eot-bench-data__validation__min_silence_100ms/ar/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_9620f5b3d37984 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/it/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_066d90028e67d8 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/zh/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_fcf058387f7629 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/language_comparison/summary.json
+  s_59e003195cce54::t_eef634a0b600c4 14,42,63,82,101,120,139,158,177,196,215,234,253,272,291,310,331,350,369,388,407,426,445,464,483,502,521,540,559,578,599,618,637,656,675,694,713,732,751,770,789,808,827,846,867,886,905,924,943,962,981,1000,1019,1038,1057,1076,1095,1114,1147-1157,1290-1300,1455-1465,1631-1641,1785-1795,1928-1938,2049-2059,2192-2202,2335-2345,2456-2466,2588-2598,2731-2741,2852-2862,2973-2983
+output/livekit__eot-bench-data__validation__min_silence_100ms/ko/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_0dc85e1b0b7f15 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/tr/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_768dae66f71dbf 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_afae8a41448fe3 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/fr/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_d7257bedcde4fa 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/ja/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_0b79c573f93c16 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/comparison/report.md
+  s_59e003195cce54::t_26a3fa4e9feea4 16,36,54,66,78,90
+output/livekit__eot-bench-data__validation__min_silence_100ms/tr/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_023a4c550543f4 1-42
+site/src/turn-detector/data.ts
+  s_59e003195cce54::t_aedeb5d5b5b261 5
+output/livekit__eot-bench-data__validation__min_silence_100ms/fr/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_505a33d393f23d 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_9e7a8d6e08b2a1 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/ja/comparison/report.md
+  s_59e003195cce54::t_7bebf8315d7d09 13-14,34,52,64,76,88
+output/livekit__eot-bench-data__validation__min_silence_100ms/zh/comparison/report.md
+  s_59e003195cce54::t_081c0ff3013a66 13-14,31-32,47,57,67,77
+output/livekit__eot-bench-data__validation__min_silence_100ms/de/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_3a3b3d22b19d91 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/ja/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_77c9270725e21f 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/nl/comparison/report.md
+  s_59e003195cce54::t_c3bbbf6ddb21d7 14,33,50,61,72,83
+output/livekit__eot-bench-data__validation__min_silence_100ms/nl/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_c9f48c62ff1e09 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/pt/comparison/report.md
+  s_59e003195cce54::t_b24f914a505e45 14,34,52,64,76,88
+output/livekit__eot-bench-data__validation__min_silence_100ms/pt/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_fb99b9f63c89b3 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/ja/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_c3859edd042eeb 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/it/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_170d85458aeccb 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/id/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_79dbf39697f338 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/pt/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_f9d4c46422cbdc 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/ko/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_ace2fa181db63d 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/ar/comparison/report.md
+  s_59e003195cce54::t_3a69c786fc976d 14,32,48,58,68,78
+output/livekit__eot-bench-data__validation__min_silence_100ms/ar/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_22e7dfdf07771c 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/it/comparison/report.md
+  s_59e003195cce54::t_8f2b7737004da7 14,34,52,64,76,88
+output/livekit__eot-bench-data__validation__min_silence_100ms/zh/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_07ea358d5edffb 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/tr/comparison/report.md
+  s_59e003195cce54::t_8637fc8cb8a108 15,33,49,59,69,79
+output/livekit__eot-bench-data__validation__min_silence_100ms/es/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_079595db657c48 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/de/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_d06f44c7913d0f 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/zh/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_50d02f80771d00 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/de/comparison/report.md
+  s_59e003195cce54::t_78707418db7081 13-14,33-34,52,64,76,88
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_2bb482cc429b1a 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/ar/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_b6883cdc5ba168 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/id/comparison/report.md
+  s_59e003195cce54::t_72091587b42a89 13-14,31-32,47,57,67,77
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_3ce912ff1f0caa 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/es/comparison/report.md
+  s_59e003195cce54::t_209ba64eaff955 14,35,54,67,80,93
+output/livekit__eot-bench-data__validation__min_silence_100ms/nl/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_189c493ffa1e72 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/pt/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_dc96facc9c5538 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/es/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_e9090dc5af5bc3 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/es/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_f3be2214ab665f 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/fr/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/metrics/summary.json
+  s_59e003195cce54::t_a07e709cd2149d 1-91
+site/src/turn-detector/selection.ts
+  s_59e003195cce54::t_b1e6aef939e22f 32
+output/livekit__eot-bench-data__validation__min_silence_100ms/tr/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_721dc2f242a58c 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/ko/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_2b3b8582b85fda 1-42
+scripts/export_web_data.py
+  s_59e003195cce54::t_93ac6245dbab88 75
+output/livekit__eot-bench-data__validation__min_silence_100ms/language_comparison/report.md
+  s_59e003195cce54::t_25a9d9210aaf92 7-22,28-43,49-64,70-85
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_c0c03b1d2d667f 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/it/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/manifest.json
+  s_59e003195cce54::t_dc8e30b2d39682 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/nl/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_c6db5ea22ed606 1-42
+output/livekit__eot-bench-data__validation__min_silence_100ms/de/issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated/summary.json
+  s_59e003195cce54::t_b61c1693fe8c14 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "712a65eb4af563fa95890983154df2c38c9b68fc",
+  "prompts": {},
+  "sessions": {
+    "s_59e003195cce54": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_59e003195cce54",
+        "model": "unknown"
+      },
+      "human_author": "Chenghao Mou <chenghao.mou@livekit.io>"
+    }
+  }
+}
