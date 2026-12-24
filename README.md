@@ -710,8 +710,20 @@ SmartTurn adapters. It requires `BATON_API_KEY` and targets
 end-of-turn model. It sends the turn's audio (16kHz PCM16) and its language,
 and nothing else, and receives time-stamped end-of-turn scores, each depending
 only on the audio up to its own time. No score point is set, so the metrics
-sweep the full score trace. It requires `SMALLEST_TURN_API_KEY` and
-`SMALLEST_TURN_BASE_URL`, both issued by smallest.ai.
+sweep the full score trace. It supports English and Hindi. It requires
+`SMALLEST_TURN_API_KEY` and `SMALLEST_TURN_BASE_URL`, both issued by smallest.ai:
+
+```bash
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data \
+  --name en \
+  --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.smallest_turn_adapter:SmallestTurnAdapter \
+  --output-dir output
+```
+
+Use `--name hi` for Hindi.
 
 `P99LabTurn1Adapter` and `P99LabTurn1MiniAdapter` score each prediction with
 the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-1-and-turn-1-mini).
