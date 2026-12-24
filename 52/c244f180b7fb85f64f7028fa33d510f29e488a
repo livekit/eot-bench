@@ -1,0 +1,42 @@
+README.md
+  h_a827ab16c3c189 86-87,727-728
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/comparison/report.md
+  h_a827ab16c3c189 13-14,38-39,61,78,95,112,138-139,163-164,188
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/smallest_turn_adapter__controller_v1/manifest.json
+  h_a827ab16c3c189 1-43
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/smallest_turn_adapter__controller_v1/metrics/summary.json
+  h_a827ab16c3c189 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/en/smallest_turn_adapter__controller_v1/summary.json
+  h_a827ab16c3c189 1-43
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/comparison/report.md
+  h_a827ab16c3c189 14,35,54,67,80,93
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/smallest_turn_adapter__controller_v1/manifest.json
+  h_a827ab16c3c189 1-43
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/smallest_turn_adapter__controller_v1/metrics/summary.json
+  h_a827ab16c3c189 1-91
+output/livekit__eot-bench-data__validation__min_silence_100ms/hi/smallest_turn_adapter__controller_v1/summary.json
+  h_a827ab16c3c189 1-43
+output/livekit__eot-bench-data__validation__min_silence_100ms/language_comparison/report.md
+  h_a827ab16c3c189 7-22,28-43,49-64,70-85
+output/livekit__eot-bench-data__validation__min_silence_100ms/language_comparison/summary.json
+  h_a827ab16c3c189 14,45,67,87,107,127,147,167,187,207,227,247,267,287,307,327,349,369,389,409,429,449,469,489,509,529,549,569,589,609,631,651,671,691,711,731,751,771,791,811,831,851,871,891,913,933,953,973,993,1013,1033,1053,1073,1093,1113,1133,1153,1173,1578-1588,2040-2050
+scripts/export_web_data.py
+  h_a827ab16c3c189 76-80
+site/src/index.css
+  h_a827ab16c3c189 88,124,161,196
+site/src/turn-detector/data.ts
+  h_a827ab16c3c189 5
+site/src/turn-detector/selection.ts
+  h_a827ab16c3c189 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "52c244f180b7fb85f64f7028fa33d510f29e488a",
+  "prompts": {},
+  "humans": {
+    "h_a827ab16c3c189": {
+      "author": "Chenghao Mou <chenghao.mou@livekit.io>"
+    }
+  }
+}
