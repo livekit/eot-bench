@@ -83,7 +83,8 @@ latency budget (best first). Lower is better on every metric:
 
 | Model | False cutoffs @ 300 ms | False cutoffs @ 600 ms | Latency @ 5% cutoff | Latency @ 10% cutoff |
 | --- | ---: | ---: | ---: | ---: |
-| **LiveKit Turn Detector v1.1** | **13.4%** | **7.5%** | **810 ms** | **414 ms** |
+| **LiveKit Turn Detector v1.1** | **13.4%** | 7.5% | 810 ms | **414 ms** |
+| Smallest AI Controller v1 | 19.0% | **7.3%** | **736 ms** | 473 ms |
 | p99lab turn-1 | 19.3% | 8.7% | 912 ms | 529 ms |
 | Deepgram Flux | 22.3% | 13.5% | 1409 ms | 826 ms |
 | LiveKit Turn Detector v1.1-mini | 25.6% | 12.9% | 1124 ms | 738 ms |
@@ -723,7 +724,8 @@ eot-harness predict-streaming \
   --output-dir output
 ```
 
-Use `--name hi` for Hindi.
+Use `--name hi` for Hindi. The committed validation runs cover all 2,288 English
+and 400 Hindi turns, with no skipped turns.
 
 `P99LabTurn1Adapter` and `P99LabTurn1MiniAdapter` score each prediction with
 the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-1-and-turn-1-mini).

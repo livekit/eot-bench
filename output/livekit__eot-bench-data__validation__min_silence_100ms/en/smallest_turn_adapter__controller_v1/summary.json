@@ -1,0 +1,43 @@
+{
+  "harness_version": "0.1.0",
+  "span_set_id": "ae1859ae5a1f",
+  "model_run_id": "smallest_turn_adapter__controller_v1",
+  "dataset": {
+    "path": "livekit/eot-bench-data",
+    "split": "validation",
+    "min_silence_span": 0.1,
+    "revision": "ae834af9e9bddf73d1f550c190aaeb99bf31f523",
+    "language": "en"
+  },
+  "load_dataset": {
+    "path": "livekit/eot-bench-data",
+    "name": "en",
+    "split": "validation",
+    "revision": "ae834af9e9bddf73d1f550c190aaeb99bf31f523"
+  },
+  "path": "livekit/eot-bench-data",
+  "name": "en",
+  "repo_id": "livekit/eot-bench-data",
+  "subset": "en",
+  "split": "validation",
+  "language": "en",
+  "min_silence_span": 0.1,
+  "adapter_id": "smallestai/controller-v1",
+  "adapter": "eot_harness.smallest_turn_adapter:SmallestTurnAdapter",
+  "streaming": true,
+  "inference_interval": 0.1,
+  "concurrency": 3,
+  "n_dataset_rows": 2288,
+  "n_scored_turns": 2288,
+  "n_skipped_turns": 0,
+  "n_rows": 71654,
+  "n_spans": 4049,
+  "n_event_rows": 1719293,
+  "total_audio_sec": 17159.958625000007,
+  "wall_clock_sec": 4442.313166387999,
+  "audio_x_realtime": 3.862843068975391,
+  "skip_errors": false,
+  "model": "controller-v1",
+  "revision": "ae834af9e9bddf73d1f550c190aaeb99bf31f523",
+  "display_name": "Smallest AI Controller v1"
+}

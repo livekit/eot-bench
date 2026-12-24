@@ -85,6 +85,7 @@
   --color-chart14: oklch(var(--lk-color-chart14));
   --color-chart15: oklch(var(--lk-color-chart15));
   --color-chart16: oklch(var(--lk-color-chart16));
+  --color-chart17: oklch(var(--lk-color-chart17));
   --color-chartSuccess: oklch(var(--lk-color-chartSuccess));
   --color-chartModerate: oklch(var(--lk-color-chartModerate));
 }
@@ -120,6 +121,7 @@
   --lk-color-chart14: 0.66 0.09 60;
   --lk-color-chart15: 0.55 0.15 20;
   --lk-color-chart16: 0.5 0.17 300;
+  --lk-color-chart17: 0.4 0.07 200;
   --lk-color-chartSuccess: 0.493 0.128 152.53;
   --lk-color-chartModerate: 0.511 0.128 52.64;
 }
@@ -156,6 +158,7 @@
   --lk-color-chart15: 0.75 0.13 20;
     --lk-color-chart15: 0.75 0.13 20;
     --lk-color-chart16: 0.76 0.13 300;
+    --lk-color-chart17: 0.88 0.06 200;
     --lk-color-chartSuccess: 0.685 0.163 154.55;
     --lk-color-chartModerate: 0.829 0.142 72.57;
   }
@@ -190,6 +193,7 @@
   --lk-color-chart14: 0.84 0.07 60;
   --lk-color-chart15: 0.75 0.13 20;
   --lk-color-chart16: 0.76 0.13 300;
+  --lk-color-chart17: 0.88 0.06 200;
   --lk-color-chartSuccess: 0.685 0.163 154.55;
   --lk-color-chartModerate: 0.829 0.142 72.57;
 }

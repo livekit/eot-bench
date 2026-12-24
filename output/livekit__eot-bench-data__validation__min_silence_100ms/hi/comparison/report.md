@@ -11,6 +11,7 @@
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **6.9%** | **1.6%** |
+| Smallest AI Controller v1 | 12.1% | 2.9% |
 | LiveKit Turn Detector v1.1-mini | 16.8% | 3.8% |
 | Soniox | - | 3.4% |
 | ISSEN-EOT (streaming) | 17.9% | 4.7% |
@@ -31,6 +32,7 @@
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **342 ms** | **254 ms** |
+| Smallest AI Controller v1 | 464 ms | 337 ms |
 | LiveKit Turn Detector v1.1-mini | 545 ms | 412 ms |
 | Soniox | 553 ms | 553 ms |
 | ISSEN-EOT (streaming) | 577 ms | 429 ms |
@@ -49,6 +51,7 @@
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.342 | 4.9% | 82.2% | 0.730 | 0.200 | 1.000 |
+| Cutoff | 5.0% | Smallest AI Controller v1 | 0.464 | 4.9% | 94.2% | 0.520 | 0.200 | 1.500 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1-mini | 0.545 | 4.9% | 95.5% | 0.290 | 0.500 | 1.500 |
 | Cutoff | 5.0% | Soniox | 0.553 | 3.6% | 70.5% | 0.990 | 0.200 | 1.000 |
 | Cutoff | 5.0% | ISSEN-EOT (streaming) | 0.577 | 4.7% | 95.5% | 0.560 | 0.500 | 1.500 |
@@ -61,6 +64,7 @@
 | Cutoff | 5.0% | OpenAI GPT Realtime 2 | 0.641 | 4.9% | 89.8% | 0.990 | 0.200 | 1.000 |
 | Cutoff | 5.0% | VAP (silent agent) | 0.655 | 4.9% | 80.5% | 0.080 | 0.500 | 1.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.254 | 10.0% | 93.2% | 0.410 | 0.200 | 1.000 |
+| Cutoff | 10.0% | Smallest AI Controller v1 | 0.337 | 9.4% | 97.2% | 0.390 | 0.200 | 1.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1-mini | 0.412 | 9.6% | 73.5% | 0.480 | 0.200 | 1.000 |
 | Cutoff | 10.0% | Soniox | 0.553 | 3.6% | 70.5% | 0.990 | 0.200 | 1.000 |
 | Cutoff | 10.0% | ISSEN-EOT (streaming) | 0.429 | 9.8% | 92.2% | 0.650 | 0.200 | 1.000 |
@@ -73,6 +77,7 @@
 | Cutoff | 10.0% | OpenAI GPT Realtime 2 | 0.641 | 4.9% | 89.8% | 0.990 | 0.200 | 1.000 |
 | Cutoff | 10.0% | VAP (silent agent) | 0.539 | 9.2% | 96.0% | 0.030 | 0.500 | 1.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.298 | 6.9% | 87.8% | 0.620 | 0.200 | 1.000 |
+| Latency | 300ms | Smallest AI Controller v1 | 0.298 | 12.1% | 97.8% | 0.320 | 0.200 | 1.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1-mini | 0.300 | 16.8% | 87.5% | 0.390 | 0.200 | 1.000 |
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
 | Latency | 300ms | ISSEN-EOT (streaming) | 0.295 | 17.9% | 96.5% | 0.520 | 0.200 | 1.000 |
@@ -85,6 +90,7 @@
 | Latency | 300ms | OpenAI GPT Realtime 2 | - | - | - | - | - | - |
 | Latency | 300ms | VAP (silent agent) | 0.300 | 49.5% | 100.0% | 0.000 | 0.300 | 1.000 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.595 | 1.6% | 81.0% | 0.740 | 0.500 | 1.000 |
+| Latency | 600ms | Smallest AI Controller v1 | 0.587 | 2.9% | 88.5% | 0.630 | 0.400 | 1.000 |
 | Latency | 600ms | LiveKit Turn Detector v1.1-mini | 0.576 | 3.8% | 70.8% | 0.490 | 0.400 | 1.000 |
 | Latency | 600ms | Soniox | 0.570 | 3.4% | 70.5% | 0.990 | 0.300 | 1.000 |
 | Latency | 600ms | ISSEN-EOT (streaming) | 0.577 | 4.7% | 95.5% | 0.560 | 0.500 | 1.500 |
