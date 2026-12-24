@@ -132,6 +132,19 @@ P99LAB_IMAGE = (
     .add_local_python_source("eot_harness", ignore=_ignore_local_python_source)
 )
 
+ISSEN_EOT_IMAGE = (
+    modal.Image.debian_slim(python_version="3.11")
+    .pip_install(
+        *COMMON_PACKAGES,
+        "accelerate==1.12.0",
+        "torch==2.7.0",
+        "transformers==4.57.6",
+    )
+    # ISSEN-EOT needs only the Qwen3-ASR model code from qwen-asr, not its inference toolkit.
+    .pip_install("qwen-asr==0.0.6", extra_options="--no-deps")
+    .add_local_python_source("eot_harness", ignore=_ignore_local_python_source)
+)
+
 HF_VOLUME = modal.Volume.from_name("eot-harness-hf-cache", create_if_missing=True)
 VOLUMES = {
     "/root/.cache/huggingface": HF_VOLUME,
@@ -165,12 +178,18 @@ def predict_remote_p99lab(config: dict[str, Any]) -> dict[str, Any]:
     return _predict_remote_impl(config)
 
 
+@app.function(image=ISSEN_EOT_IMAGE, gpu="L4", volumes=VOLUMES, timeout=4 * 60 * 60)
+def predict_remote_issen_eot(config: dict[str, Any]) -> dict[str, Any]:
+    return _predict_remote_impl(config)
+
+
 REMOTE_PRESETS = {
     "default": predict_remote_default,
     "audio": predict_remote_audio,
     "ultravad": predict_remote_ultravad,
     "vap": predict_remote_vap,
     "p99lab": predict_remote_p99lab,
+    "issen_eot": predict_remote_issen_eot,
 }
 
 
@@ -180,10 +199,11 @@ def _predict_remote_impl(config: dict[str, Any]) -> dict[str, Any]:
         raise RuntimeError("config must include non-empty `hf_token` for remote prediction")
     os.environ["HF_TOKEN"] = hf_token
 
-    from eot_harness.cli import _run_predict
+    from eot_harness.cli import _run_predict, _run_predict_streaming
 
     output_root = Path("/tmp") / f"eot-harness-{uuid.uuid4().hex}"
-    run_dirs = _run_predict(_predict_namespace(config, output_root))
+    predict = _run_predict_streaming if config.get("streaming") else _run_predict
+    run_dirs = predict(_predict_namespace(config, output_root))
     return _read_prediction_payload(output_root, run_dirs)
 
 
@@ -243,6 +263,9 @@ def _read_single_prediction_payload(output_root: Path, run_dir: Path) -> dict[st
         "predictions_b64": base64.b64encode(predictions_path.read_bytes()).decode("ascii"),
         "manifest_json": manifest_path.read_text(encoding="utf-8"),
     }
+    if (run_dir / "events.parquet").is_file():
+        payload["events_b64"] = base64.b64encode((run_dir / "events.parquet").read_bytes()).decode("ascii")
+        payload["summary_json"] = (run_dir / "summary.json").read_text(encoding="utf-8")
     span_set_dir = run_dir.parent
     span_set_path = span_set_dir / "span_set.parquet"
     span_manifest_path = span_set_dir / "span_set_manifest.json"
@@ -279,6 +302,9 @@ def _write_single_prediction_payload(payload: dict[str, str], output_dir: Path) 
         )
     (run_dir / "predictions.parquet").write_bytes(base64.b64decode(payload["predictions_b64"]))
     (run_dir / "manifest.json").write_text(str(payload["manifest_json"]), encoding="utf-8")
+    if "events_b64" in payload:
+        (run_dir / "events.parquet").write_bytes(base64.b64decode(payload["events_b64"]))
+        (run_dir / "summary.json").write_text(payload["summary_json"], encoding="utf-8")
     return run_dir
 
 

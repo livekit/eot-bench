@@ -10,7 +10,8 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **17.2%** | **7.6%** |
+| ISSEN-EOT (streaming) | **14.8%** | **6.8%** |
+| LiveKit Turn Detector v1.1 | 17.2% | 7.6% |
 | LiveKit Turn Detector v1.1-mini | 27.8% | 10.9% |
 | Inworld SAVA | 41.7% | 15.4% |
 | ultraVAD | 45.0% | 17.2% |
@@ -27,7 +28,8 @@
 
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **755 ms** | **481 ms** |
+| ISSEN-EOT (streaming) | **742 ms** | **421 ms** |
+| LiveKit Turn Detector v1.1 | 755 ms | 481 ms |
 | LiveKit Turn Detector v1.1-mini | 873 ms | 630 ms |
 | Inworld SAVA | 934 ms | 745 ms |
 | ultraVAD | 939 ms | 741 ms |
@@ -42,6 +44,7 @@
 
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cutoff | 5.0% | ISSEN-EOT (streaming) | 0.742 | 4.7% | 82.1% | 0.730 | 0.200 | 2.000 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.755 | 4.8% | 62.1% | 0.730 | 0.300 | 1.500 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1-mini | 0.873 | 4.9% | 93.9% | 0.160 | 0.800 | 2.000 |
 | Cutoff | 5.0% | Inworld SAVA | 0.934 | 4.9% | 81.1% | 0.680 | 0.800 | 1.500 |
@@ -51,6 +54,7 @@
 | Cutoff | 5.0% | OpenAI GPT Realtime 2 | 0.982 | 4.7% | 87.1% | 0.990 | 0.900 | 1.500 |
 | Cutoff | 5.0% | VAP (silent agent) | 1.009 | 4.8% | 98.7% | 0.030 | 1.000 | 1.500 |
 | Cutoff | 5.0% | Gradium | 1.042 | 4.9% | 72.7% | 0.390 | 0.800 | 1.500 |
+| Cutoff | 10.0% | ISSEN-EOT (streaming) | 0.421 | 9.7% | 91.7% | 0.590 | 0.200 | 1.500 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.481 | 9.5% | 64.9% | 0.690 | 0.200 | 1.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1-mini | 0.630 | 9.7% | 61.6% | 0.510 | 0.400 | 1.000 |
 | Cutoff | 10.0% | Inworld SAVA | 0.745 | 9.9% | 85.1% | 0.630 | 0.700 | 1.000 |
@@ -60,6 +64,7 @@
 | Cutoff | 10.0% | OpenAI GPT Realtime 2 | 0.753 | 9.1% | 86.1% | 0.990 | 0.700 | 1.000 |
 | Cutoff | 10.0% | VAP (silent agent) | 0.775 | 9.6% | 62.1% | 0.100 | 0.500 | 1.000 |
 | Cutoff | 10.0% | Gradium | 0.783 | 9.9% | 81.6% | 0.250 | 0.700 | 1.000 |
+| Latency | 300ms | ISSEN-EOT (streaming) | 0.295 | 14.8% | 96.2% | 0.470 | 0.200 | 1.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.299 | 17.2% | 87.6% | 0.300 | 0.200 | 1.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1-mini | 0.299 | 27.8% | 87.6% | 0.250 | 0.200 | 1.000 |
 | Latency | 300ms | Inworld SAVA | 0.299 | 41.7% | 89.4% | 0.580 | 0.200 | 1.000 |
@@ -69,6 +74,7 @@
 | Latency | 300ms | OpenAI GPT Realtime 2 | - | - | - | - | - | - |
 | Latency | 300ms | VAP (silent agent) | 0.291 | 55.3% | 99.0% | 0.020 | 0.200 | 1.500 |
 | Latency | 300ms | Gradium | 0.300 | 59.5% | 100.0% | 0.000 | 0.300 | 1.000 |
+| Latency | 600ms | ISSEN-EOT (streaming) | 0.594 | 6.8% | 84.1% | 0.700 | 0.200 | 1.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.597 | 7.6% | 69.4% | 0.630 | 0.200 | 1.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1-mini | 0.600 | 10.9% | 80.1% | 0.340 | 0.500 | 1.000 |
 | Latency | 600ms | Inworld SAVA | 0.597 | 15.4% | 80.8% | 0.680 | 0.500 | 1.000 |
