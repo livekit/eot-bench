@@ -1,0 +1,91 @@
+{
+  "auc": 0.9932649030210796,
+  "ap": 0.9887676948013723,
+  "n_spans": 1050,
+  "n_hold_spans": 694,
+  "n_eot_spans": 356,
+  "n_scored_spans": 1050,
+  "n_scored_hold_spans": 694,
+  "n_scored_eot_spans": 356,
+  "n_missing_scores": 0,
+  "n_missing_hold_scores": 0,
+  "n_missing_eot_scores": 0,
+  "operating_points": {
+    "2pct": {
+      "cutoff_budget": 0.02,
+      "threshold": 0.67,
+      "cutoff_rate": 0.018731988472622477,
+      "mean_latency": 0.41516853932584274,
+      "timeout_rate": 0.07303370786516854,
+      "detect_rate": 0.9269662921348315,
+      "action_delay": 0.2,
+      "timeout": 2.0,
+      "score_point_s": null,
+      "score_mode": "max"
+    },
+    "5pct": {
+      "cutoff_budget": 0.05,
+      "threshold": 0.46,
+      "cutoff_rate": 0.04899135446685879,
+      "mean_latency": 0.3025280898876405,
+      "timeout_rate": 0.047752808988764044,
+      "detect_rate": 0.952247191011236,
+      "action_delay": 0.2,
+      "timeout": 1.5,
+      "score_point_s": null,
+      "score_mode": "max"
+    },
+    "10pct": {
+      "cutoff_budget": 0.1,
+      "threshold": 0.28,
+      "cutoff_rate": 0.0994236311239193,
+      "mean_latency": 0.2573033707865168,
+      "timeout_rate": 0.016853932584269662,
+      "detect_rate": 0.9831460674157303,
+      "action_delay": 0.2,
+      "timeout": 1.5,
+      "score_point_s": null,
+      "score_mode": "max"
+    }
+  },
+  "mean_frontier_latency_0_10": 0.35663032595394367,
+  "score_mode": "max",
+  "score_point_s": null,
+  "min_hold_span_duration": 0.2,
+  "max_hold_span_duration": 5.0,
+  "sweep_action_delays": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "sweep_timeouts": [
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5
+  ],
+  "sweep_delay_values": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5
+  ]
+}

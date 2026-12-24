@@ -10,7 +10,8 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **17.1%** | **6.9%** |
+| ISSEN-EOT (streaming) | **15.5%** | **6.6%** |
+| LiveKit Turn Detector v1.1 | 17.1% | 6.9% |
 | LiveKit Turn Detector v1.1-mini | 26.0% | 10.5% |
 | Soniox | - | 8.7% |
 | ultraVAD | 38.8% | 12.8% |
@@ -27,7 +28,8 @@
 
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
-| LiveKit Turn Detector v1.1 | **741 ms** | **481 ms** |
+| ISSEN-EOT (streaming) | **694 ms** | **453 ms** |
+| LiveKit Turn Detector v1.1 | 741 ms | 481 ms |
 | LiveKit Turn Detector v1.1-mini | 835 ms | 620 ms |
 | Soniox | 886 ms | 548 ms |
 | ultraVAD | 926 ms | 688 ms |
@@ -42,6 +44,7 @@
 
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cutoff | 5.0% | ISSEN-EOT (streaming) | 0.694 | 4.9% | 91.3% | 0.760 | 0.500 | 2.000 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.741 | 4.8% | 84.3% | 0.460 | 0.600 | 1.500 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1-mini | 0.835 | 4.9% | 83.1% | 0.370 | 0.700 | 1.500 |
 | Cutoff | 5.0% | Soniox | 0.886 | 4.9% | 79.4% | 0.990 | 0.700 | 1.500 |
@@ -51,6 +54,7 @@
 | Cutoff | 5.0% | SmartTurn v3.2 | 0.959 | 4.9% | 77.3% | 0.560 | 0.800 | 1.500 |
 | Cutoff | 5.0% | Inworld SAVA | 1.001 | 4.9% | 99.7% | 0.180 | 1.000 | 1.500 |
 | Cutoff | 5.0% | Gradium | 1.012 | 4.9% | 97.7% | 0.070 | 1.000 | 1.500 |
+| Cutoff | 10.0% | ISSEN-EOT (streaming) | 0.453 | 9.9% | 94.5% | 0.680 | 0.300 | 1.500 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.481 | 9.9% | 84.9% | 0.450 | 0.300 | 1.500 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1-mini | 0.620 | 9.7% | 63.4% | 0.480 | 0.400 | 1.000 |
 | Cutoff | 10.0% | Soniox | 0.548 | 8.7% | 77.0% | 0.990 | 0.200 | 1.000 |
@@ -60,6 +64,7 @@
 | Cutoff | 10.0% | SmartTurn v3.2 | 0.679 | 9.9% | 80.2% | 0.400 | 0.600 | 1.000 |
 | Cutoff | 10.0% | Inworld SAVA | 0.733 | 9.7% | 95.9% | 0.310 | 0.700 | 1.500 |
 | Cutoff | 10.0% | Gradium | 0.748 | 9.7% | 82.6% | 0.250 | 0.600 | 1.000 |
+| Latency | 300ms | ISSEN-EOT (streaming) | 0.300 | 15.5% | 98.8% | 0.540 | 0.200 | 1.500 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.300 | 17.1% | 87.5% | 0.380 | 0.200 | 1.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1-mini | 0.298 | 26.0% | 87.8% | 0.320 | 0.200 | 1.000 |
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
@@ -69,6 +74,7 @@
 | Latency | 300ms | SmartTurn v3.2 | 0.298 | 42.9% | 87.8% | 0.140 | 0.200 | 1.000 |
 | Latency | 300ms | Inworld SAVA | 0.300 | 49.7% | 100.0% | 0.080 | 0.300 | 1.000 |
 | Latency | 300ms | Gradium | 0.300 | 51.2% | 100.0% | 0.000 | 0.300 | 1.000 |
+| Latency | 600ms | ISSEN-EOT (streaming) | 0.596 | 6.6% | 90.4% | 0.770 | 0.400 | 1.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.585 | 6.9% | 83.1% | 0.480 | 0.400 | 1.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1-mini | 0.591 | 10.5% | 51.2% | 0.530 | 0.200 | 1.000 |
 | Latency | 600ms | Soniox | 0.548 | 8.7% | 77.0% | 0.990 | 0.200 | 1.000 |

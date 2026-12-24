@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **13.4%** | **7.5%** |
 | p99lab turn-1 | 19.3% | 8.7% |
+| ISSEN-EOT (streaming) | 19.1% | 8.6% |
 | Cartesia Ink 2 | - | - |
 | JoinIn AI Baton | 26.1% | 13.6% |
 | Gradium | 79.3% | 23.2% |
@@ -35,6 +36,7 @@
 | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **810 ms** | **414 ms** |
 | p99lab turn-1 | 912 ms | 529 ms |
+| ISSEN-EOT (streaming) | 998 ms | 537 ms |
 | Cartesia Ink 2 | 1027 ms | 968 ms |
 | JoinIn AI Baton | 1111 ms | 749 ms |
 | Gradium | 1112 ms | 785 ms |
@@ -56,6 +58,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.810 | 4.9% | 92.8% | 0.490 | 0.600 | 3.500 |
 | Cutoff | 5.0% | p99lab turn-1 | 0.912 | 5.0% | 88.6% | 0.620 | 0.600 | 3.000 |
+| Cutoff | 5.0% | ISSEN-EOT (streaming) | 0.998 | 4.9% | 79.0% | 0.890 | 0.200 | 2.500 |
 | Cutoff | 5.0% | Cartesia Ink 2 | 1.027 | 4.9% | 97.9% | 0.990 | 0.200 | 3.500 |
 | Cutoff | 5.0% | JoinIn AI Baton | 1.111 | 5.0% | 90.0% | 0.560 | 0.900 | 3.000 |
 | Cutoff | 5.0% | Gradium | 1.112 | 5.0% | 97.4% | 0.580 | 0.800 | 3.500 |
@@ -71,6 +74,7 @@
 | Cutoff | 5.0% | Soniox | 2.000 | 2.9% | 0.0% | 1.000 | 0.200 | 2.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.414 | 9.9% | 88.1% | 0.640 | 0.200 | 2.000 |
 | Cutoff | 10.0% | p99lab turn-1 | 0.529 | 9.7% | 87.7% | 0.630 | 0.200 | 2.000 |
+| Cutoff | 10.0% | ISSEN-EOT (streaming) | 0.537 | 9.8% | 91.2% | 0.780 | 0.200 | 2.000 |
 | Cutoff | 10.0% | Cartesia Ink 2 | 0.968 | 7.7% | 95.4% | 0.990 | 0.200 | 1.500 |
 | Cutoff | 10.0% | JoinIn AI Baton | 0.749 | 9.8% | 83.4% | 0.740 | 0.500 | 2.000 |
 | Cutoff | 10.0% | Gradium | 0.785 | 10.0% | 99.2% | 0.390 | 0.600 | 2.500 |
@@ -86,6 +90,7 @@
 | Cutoff | 10.0% | Soniox | 0.789 | 9.5% | 94.2% | 0.990 | 0.600 | 2.500 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.295 | 13.4% | 94.7% | 0.400 | 0.200 | 2.000 |
 | Latency | 300ms | p99lab turn-1 | 0.297 | 19.3% | 97.5% | 0.290 | 0.200 | 2.500 |
+| Latency | 300ms | ISSEN-EOT (streaming) | 0.297 | 19.1% | 97.6% | 0.500 | 0.200 | 2.000 |
 | Latency | 300ms | Cartesia Ink 2 | - | - | - | - | - | - |
 | Latency | 300ms | JoinIn AI Baton | 0.300 | 26.1% | 87.6% | 0.640 | 0.200 | 1.000 |
 | Latency | 300ms | Gradium | 0.300 | 79.3% | 100.0% | 0.000 | 0.300 | 1.000 |
@@ -101,6 +106,7 @@
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.588 | 7.5% | 92.8% | 0.490 | 0.400 | 3.000 |
 | Latency | 600ms | p99lab turn-1 | 0.591 | 8.7% | 87.7% | 0.630 | 0.200 | 2.500 |
+| Latency | 600ms | ISSEN-EOT (streaming) | 0.597 | 8.6% | 89.5% | 0.810 | 0.200 | 2.000 |
 | Latency | 600ms | Cartesia Ink 2 | - | - | - | - | - | - |
 | Latency | 600ms | JoinIn AI Baton | 0.599 | 13.6% | 87.6% | 0.640 | 0.400 | 2.000 |
 | Latency | 600ms | Gradium | 0.596 | 23.2% | 99.9% | 0.090 | 0.500 | 3.500 |
@@ -125,6 +131,7 @@
 | --- | --- | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **12.4%** | **6.4%** | **700 ms** | **360 ms** |
 | p99lab turn-1 | 19.1% | 8.5% | 878 ms | 520 ms |
+| ISSEN-EOT (streaming) | 20.2% | 8.4% | 988 ms | 539 ms |
 | Cartesia Ink 2 | - | - | 980 ms | 964 ms |
 | JoinIn AI Baton | 24.9% | 12.2% | 958 ms | 682 ms |
 | Gradium | 89.5% | 23.4% | 941 ms | 737 ms |
@@ -148,6 +155,7 @@
 | --- | --- | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **7.8%** | **4.1%** | **462 ms** | **250 ms** |
 | p99lab turn-1 | 10.6% | 4.5% | 553 ms | 321 ms |
+| ISSEN-EOT (streaming) | 10.9% | 4.4% | 539 ms | 311 ms |
 | Cartesia Ink 2 | - | - | 1056 ms | 911 ms |
 | JoinIn AI Baton | 12.3% | 4.8% | 577 ms | 350 ms |
 | Gradium | 55.6% | 12.6% | 913 ms | 656 ms |
@@ -171,6 +179,7 @@
 | --- | --- | --- | --- | --- |
 | LiveKit Turn Detector v1.1 | **19.5%** | **10.8%** | **1096 ms** | **635 ms** |
 | p99lab turn-1 | 28.3% | 13.2% | 1181 ms | 759 ms |
+| ISSEN-EOT (streaming) | 24.1% | 11.2% | 1190 ms | 645 ms |
 | Cartesia Ink 2 | - | - | 2500 ms | 979 ms |
 | JoinIn AI Baton | 44.5% | 24.8% | 1689 ms | 1112 ms |
 | Gradium | 90.6% | 35.7% | 1525 ms | 1017 ms |

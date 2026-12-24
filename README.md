@@ -144,7 +144,8 @@ See [Evaluation Model](#evaluation-model) for the full methodology.
 - Batch and streaming adapter interfaces for local models and provider APIs,
   with reference adapters for LiveKit Turn Detector v1.1 / v1.1-mini, Deepgram Flux,
   AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Soniox, OpenAI GPT
-  Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini, and Inworld SAVA.
+  Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini, Inworld SAVA,
+  and ISSEN-EOT.
 - Reproducible prediction artifacts, policy-sweep metrics, Pareto frontiers,
   operating-point tables, and multilingual heatmaps committed under `output/`.
 - CLI commands for running a new adapter against one language or every supported
@@ -305,7 +306,7 @@ python -m pip install -e ".[dev]"
 Runtime dependencies cover the core harness, Hugging Face dataset I/O, the
 Modal runner, plotting, and the Deepgram streaming client. `requirements.txt`
 mirrors those runtime dependencies for environments that prefer requirements
-files. The local LiveKit, Smart Turn, UltraVAD, VAP, p99lab, and Inworld SAVA model adapters import heavier
+files. The local LiveKit, Smart Turn, UltraVAD, VAP, p99lab, Inworld SAVA, and ISSEN-EOT model adapters import heavier
 model runtimes lazily, such as `livekit-local-inference`, `transformers`,
 `onnxruntime`, `torch`, and `torchaudio`. Install those separately for local
 model runs, or use the Modal runner presets, which build images with the needed
@@ -665,6 +666,9 @@ Built-in adapter examples:
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1MiniAdapter`
 - `eot_harness.inworld_sava_adapter:InworldSavaAdapter`
+- `eot_harness.issen_eot_adapter:IssenEotStreamingAdapter`
+- `eot_harness.issen_eot_adapter:IssenEotAdapter`
+- `eot_harness.issen_eot_adapter:IssenEotAudioOnlyAdapter`
 
 Streaming STT adapters produce `p_eot` from the provider's native endpointing
 surface. Deepgram Flux and AssemblyAI expose confidence-style scores. Soniox,
@@ -702,6 +706,9 @@ the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-
 `InworldSavaAdapter` scores each turn with the open-weight Inworld SAVA
 model; see [Inworld SAVA](#inworld-sava).
 
+Use `IssenEotStreamingAdapter` for [ISSEN-EOT](#issen-eot) with elapsed silence.
+The two batch adapters provide raw contextual and audio-only scores.
+
 `LiveKitTurnDetectorAdapter` is a streaming adapter that scores each turn
 with the LiveKit Turn Detector v1.1 cloud model (`turn-detector-v1` in the SDK) over the
 agent-gateway EOT websocket, with the prior assistant message as context;
@@ -724,9 +731,10 @@ The LiveKit text adapters in `eot_harness.livekit_text_adapter` are deprecated a
 kept only for old comparisons.
 
 Text fields are model-specific requirements, not global schema requirements.
-UltraVAD, JoinIn AI Baton, and LiveKit Turn Detector v1.1 consume previous
-assistant text when `messages` is present. Deprecated
-LiveKit text adapters need transcript text from `words` and/or `messages`.
+UltraVAD, JoinIn AI Baton, LiveKit Turn Detector v1.1, and the contextual
+ISSEN-EOT adapters consume previous assistant text when `messages` is present.
+Deprecated LiveKit text adapters need transcript text from `words` and/or
+`messages`.
 
 </details>
 
@@ -879,6 +887,68 @@ otherwise inference runs on the CPU. Use `--name all` to evaluate all benchmark
 languages. To run without downloads, pass a local weights file as `model_id`
 with `revision=None` in the adapter constructor.
 
+### ISSEN-EOT
+
+[ISSEN-EOT](https://huggingface.co/isseninc/issen-eot) is a 1.7B multilingual
+turn detector built on Qwen3-ASR-1.7B (Apache-2.0). All 14 languages use the
+same weights and settings. The contextual adapters use up to 15 seconds of
+16 kHz mono audio, the last assistant message, and up to four preceding
+exchanges. They exclude the current user's transcript. Each prefix is scored
+independently because the pinned model's audio hook can mix features across
+clips in a batch. Keep layer compilation off to preserve the acoustic hooks.
+
+```bash
+python -m pip install -e . transformers==4.57.6 accelerate==1.12.0 peft
+python -m pip install --no-deps qwen-asr==0.0.6
+```
+
+#### Streaming evaluation with elapsed silence
+
+`IssenEotStreamingAdapter` uses the benchmark's pause start as the clock.
+It scores only audio available at 200, 400, 600, 800 and 1000 ms of a pause.
+At each completed step, it passes elapsed silence `s` in seconds to the model
+and returns `sigmoid(logit + 1.5 * (s - 0.2))`. This fixed adjustment raises
+confidence as silence continues. The score starts at zero for each pause and
+holds between updates and after the last one. Labels and the remaining pause
+duration are excluded from inference. The harness reports the trace on its
+usual 100 ms grid.
+
+```bash
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data --name all --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.issen_eot_adapter:IssenEotStreamingAdapter \
+  --output-dir output/issen
+
+for pred in output/issen/*/*/*/predictions.parquet; do
+  eot-harness compute-metrics --predictions "$pred" --output-dir "$(dirname "$pred")/metrics"
+done
+```
+
+The equivalent Modal L4 run uses the `issen_eot` preset and requires `HF_TOKEN`.
+
+```bash
+modal run eot_harness.modal_runner::run_predict --output-dir output/issen \
+  --config-json '{"path":"livekit/eot-bench-data","name":"all","split":"validation","revision":"ae834af9e9bddf73d1f550c190aaeb99bf31f523","adapter":"eot_harness.issen_eot_adapter:IssenEotStreamingAdapter","streaming":true,"modal_preset":"issen_eot"}'
+```
+
+#### Raw model comparisons
+
+For unadjusted probabilities without a pause clock, use the batch interface.
+Replace `IssenEotAdapter` with `IssenEotAudioOnlyAdapter` to exclude all text.
+
+```bash
+eot-harness predict \
+  --path livekit/eot-bench-data --name all --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.issen_eot_adapter:IssenEotAdapter \
+  --batch-size 1 --output-dir output/issen-raw
+```
+
+For each run, use `eot-harness compute-metrics` without `--score-point` so the
+standard threshold, action-delay and timeout sweep sees the full trace. Keep
+the streaming and raw results separate.
+
 <details>
 <summary><b>Modal Batch Prediction</b></summary>
 
@@ -892,7 +962,7 @@ modal run eot_harness.modal_runner::run_predict \
 The Modal runner writes the same `predictions.parquet` and `manifest.json` as
 local `predict`, including the same span-set/model-run directory layout under
 `--output-dir`, which defaults to `output`. Supported presets are `default`,
-`audio`, `ultravad`, `vap`, and `p99lab`; choose one with `--preset` or by adding
+`audio`, `ultravad`, `vap`, `p99lab`, and `issen_eot`; choose one with `--preset` or by adding
 `"modal_preset": "audio"` to the config JSON.
 
 Run VAP on an L4 GPU with its own dependency image:
