@@ -1,0 +1,42 @@
+{
+  "harness_version": "0.1.0",
+  "span_set_id": "d60275dbb5f3",
+  "model_run_id": "issen_eot_streaming_adapter__issen_eot_ec7edd4ec63ca6b5feed00bef7aa7785530a5513_isolated",
+  "dataset": {
+    "path": "livekit/eot-bench-data",
+    "split": "validation",
+    "min_silence_span": 0.1,
+    "revision": "ae834af9e9bddf73d1f550c190aaeb99bf31f523",
+    "language": "tr"
+  },
+  "load_dataset": {
+    "path": "livekit/eot-bench-data",
+    "name": "tr",
+    "split": "validation",
+    "revision": "ae834af9e9bddf73d1f550c190aaeb99bf31f523"
+  },
+  "path": "livekit/eot-bench-data",
+  "name": "tr",
+  "repo_id": "livekit/eot-bench-data",
+  "subset": "tr",
+  "split": "validation",
+  "language": "tr",
+  "min_silence_span": 0.1,
+  "adapter_id": "isseninc/issen-eot-ec7edd4ec63ca6b5feed00bef7aa7785530a5513-isolated",
+  "adapter": "eot_harness.issen_eot_adapter:IssenEotStreamingAdapter",
+  "streaming": true,
+  "inference_interval": 0.1,
+  "concurrency": 1,
+  "n_dataset_rows": 400,
+  "n_scored_turns": 400,
+  "n_skipped_turns": 0,
+  "n_rows": 7276,
+  "n_spans": 834,
+  "n_event_rows": 2379,
+  "total_audio_sec": 3007.2696249999995,
+  "wall_clock_sec": 165.402169599,
+  "audio_x_realtime": 18.181560932911616,
+  "skip_errors": false,
+  "revision": "ae834af9e9bddf73d1f550c190aaeb99bf31f523",
+  "display_name": "ISSEN-EOT (streaming)"
+}
