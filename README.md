@@ -54,8 +54,9 @@ Version 1.1 adds two English cohorts to the original `general` rows. The
 
 ## Results
 
-LiveKit Turn Detector v1.1 posts the strongest overall results of any model we
-evaluated, in English and across all 14 languages. Explore the full
+LiveKit Turn Detector v1.1 has the fewest false cutoffs at a 300 ms latency
+budget in English, and the strongest overall results across all 14 languages.
+Explore the full
 **[interactive leaderboard »](https://livekit.com/benchmarks/eot-bench)**. Set a
 latency or false-cutoff budget and watch every model re-rank on the Pareto
 frontier and the per-language heatmap.
