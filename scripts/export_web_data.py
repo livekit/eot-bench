@@ -73,6 +73,11 @@ MODEL_CONFIG: dict[str, dict] = {
     "p99lab turn-1-mini": {"key": "p99lab-turn-1-mini", "label": "p99lab turn-1-mini", "colorToken": "chart14"},
     "Inworld SAVA": {"key": "inworld-sava", "label": "Inworld SAVA", "colorToken": "chart15"},
     "ISSEN-EOT (streaming)": {"key": "issen-eot", "label": "ISSEN-EOT", "colorToken": "chart16"},
+    "Smallest AI Controller v1": {
+        "key": "smallest-controller-v1",
+        "label": "Smallest AI Controller v1",
+        "colorToken": "chart17",
+    },
 }
 
 # Silence-only VAD baseline. It is not a model directory — it lives as the

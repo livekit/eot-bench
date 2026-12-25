@@ -54,8 +54,9 @@ Version 1.1 adds two English cohorts to the original `general` rows. The
 
 ## Results
 
-LiveKit Turn Detector v1.1 posts the strongest overall results of any model we
-evaluated, in English and across all 14 languages. Explore the full
+LiveKit Turn Detector v1.1 has the fewest false cutoffs at a 300 ms latency
+budget in English, and the strongest overall results across all 14 languages.
+Explore the full
 **[interactive leaderboard »](https://livekit.com/benchmarks/eot-bench)**. Set a
 latency or false-cutoff budget and watch every model re-rank on the Pareto
 frontier and the per-language heatmap.
@@ -83,7 +84,8 @@ latency budget (best first). Lower is better on every metric:
 
 | Model | False cutoffs @ 300 ms | False cutoffs @ 600 ms | Latency @ 5% cutoff | Latency @ 10% cutoff |
 | --- | ---: | ---: | ---: | ---: |
-| **LiveKit Turn Detector v1.1** | **13.4%** | **7.5%** | **810 ms** | **414 ms** |
+| **LiveKit Turn Detector v1.1** | **13.4%** | 7.5% | 810 ms | **414 ms** |
+| Smallest AI Controller v1 | 19.0% | **7.3%** | **736 ms** | 473 ms |
 | p99lab turn-1 | 19.3% | 8.7% | 912 ms | 529 ms |
 | Deepgram Flux | 22.3% | 13.5% | 1409 ms | 826 ms |
 | LiveKit Turn Detector v1.1-mini | 25.6% | 12.9% | 1124 ms | 738 ms |
@@ -143,9 +145,9 @@ See [Evaluation Model](#evaluation-model) for the full methodology.
   real human-to-agent turns with audio and text context in 14 languages.
 - Batch and streaming adapter interfaces for local models and provider APIs,
   with reference adapters for LiveKit Turn Detector v1.1 / v1.1-mini, Deepgram Flux,
-  AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Soniox, OpenAI GPT
-  Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini, Inworld SAVA,
-  and ISSEN-EOT.
+  AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Smallest AI Controller v1,
+  Soniox, OpenAI GPT Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini,
+  Inworld SAVA, and ISSEN-EOT.
 - Reproducible prediction artifacts, policy-sweep metrics, Pareto frontiers,
   operating-point tables, and multilingual heatmaps committed under `output/`.
 - CLI commands for running a new adapter against one language or every supported
@@ -333,6 +335,9 @@ GRADIUM_API_KEY=...
 BATON_API_KEY=...
 # Optional: override the Baton endpoint (e.g. a local server).
 # BATON_BASE_URL=https://baton.joinin.ai
+# Smallest AI Controller v1: the key and the endpoint are both issued by smallest.ai.
+SMALLEST_TURN_API_KEY=...
+SMALLEST_TURN_BASE_URL=...
 ```
 
 <details>
@@ -464,7 +469,8 @@ Streaming API adapters require their provider-specific credentials in
 `eot_harness/.env`, such as `LIVEKIT_API_KEY`/`LIVEKIT_API_SECRET`,
 `DEEPGRAM_API_KEY`, `ASSEMBLYAI_API_KEY`,
 `CARTESIA_API_KEY`, `SONIOX_API_KEY`, `XAI_API_KEY`, `SPEECHMATICS_API_KEY`,
-`OPENAI_API_KEY`, `GRADIUM_API_KEY`, or `BATON_API_KEY`.
+`OPENAI_API_KEY`, `GRADIUM_API_KEY`, `BATON_API_KEY`, or `SMALLEST_TURN_API_KEY`
+(with `SMALLEST_TURN_BASE_URL`).
 The AssemblyAI adapter also accepts `ASSEMBLY_API_KEY` and `ASSEMBLY_AI_KEY` as
 local aliases.
 
@@ -663,6 +669,7 @@ Built-in adapter examples:
 - `eot_harness.openai_realtime_adapter:OpenAIRealtime2Adapter`
 - `eot_harness.gradium_adapter:GradiumStreamingAdapter`
 - `eot_harness.baton_adapter:BatonAdapter`
+- `eot_harness.smallest_turn_adapter:SmallestTurnAdapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1MiniAdapter`
 - `eot_harness.inworld_sava_adapter:InworldSavaAdapter`
@@ -699,6 +706,32 @@ judgement, and receives the full `p_eot` grid for the turn in one response.
 Scores are read at the 0.2s silence point, the same basis as the LiveKit and
 SmartTurn adapters. It requires `BATON_API_KEY` and targets
 `https://baton.joinin.ai` by default; set `BATON_BASE_URL` to override.
+
+`SmallestTurnAdapter` scores each turn with one stateless
+`POST /v1/turn-taking/eot` to Smallest AI Controller v1, smallest.ai's hosted
+end-of-turn model. It sends the turn's audio (16kHz PCM16) and its language,
+and nothing else, and receives time-stamped end-of-turn scores, each depending
+only on the audio up to its own time. No score point is set, so the metrics
+sweep the full score trace. It supports English and Hindi. It requires
+`SMALLEST_TURN_API_KEY` and `SMALLEST_TURN_BASE_URL`, both issued by smallest.ai:
+
+```bash
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data \
+  --name en \
+  --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.smallest_turn_adapter:SmallestTurnAdapter \
+  --output-dir output
+```
+
+Use `--name hi` for Hindi. The committed validation runs cover all 2,288 English
+and 400 Hindi turns, with no skipped turns.
+
+Smallest AI does not offer its end-of-turn models as a standalone service; they
+run as part of its voice agents, [Hydra](https://smallest.ai/hydra) and
+[Atoms](https://smallest.ai/voice-agents). Smallest AI Controller v1 is used
+under smallest.ai's [terms of service](https://smallest.ai/terms-of-service).
 
 `P99LabTurn1Adapter` and `P99LabTurn1MiniAdapter` score each prediction with
 the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-1-and-turn-1-mini).
