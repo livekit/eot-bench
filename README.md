@@ -707,14 +707,18 @@ SmartTurn adapters. It requires `BATON_API_KEY` and targets
 `https://baton.joinin.ai` by default; set `BATON_BASE_URL` to override.
 
 `SmallestTurnAdapter` scores each turn with one stateless
-`POST /v1/turn-taking/eot` to [Smallest AI Controller v1](https://smallest.ai/hydra),
-a hosted end-of-turn model by smallest.ai. It is proprietary and offered under
-smallest.ai's [terms of service](https://smallest.ai/terms-of-service); its
-weights are not released. It sends the turn's audio (16kHz PCM16) and its
-language, and nothing else, and receives time-stamped end-of-turn scores, each
-depending only on the audio up to its own time. No score point is set, so the
-metrics sweep the full score trace. It supports English and Hindi. It requires
-`SMALLEST_TURN_API_KEY` and `SMALLEST_TURN_BASE_URL`, both issued by smallest.ai:
+`POST /v1/turn-taking/eot` to Smallest AI Controller v1, smallest.ai's
+end-of-turn model. smallest.ai does not offer its end-of-turn models as a
+standalone service; they run as part of its voice agents,
+[Atoms](https://smallest.ai/voice-agents) and [Hydra](https://smallest.ai/hydra).
+The endpoint used here was set up for this benchmark. The model's weights are
+not released, and its use is subject to smallest.ai's
+[terms of service](https://smallest.ai/terms-of-service). It sends the turn's
+audio (16kHz PCM16) and its language, and nothing else, and receives
+time-stamped end-of-turn scores, each depending only on the audio up to its own
+time. No score point is set, so the metrics sweep the full score trace. It
+supports English and Hindi. It requires `SMALLEST_TURN_API_KEY` and
+`SMALLEST_TURN_BASE_URL`, both issued by smallest.ai:
 
 ```bash
 eot-harness predict-streaming \
