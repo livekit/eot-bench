@@ -922,17 +922,16 @@ with `revision=None` in the adapter constructor.
 
 ### ISSEN-EOT
 
-[ISSEN-EOT](https://huggingface.co/isseninc/issen-eot) is a 1.7B multilingual
-turn detector built on Qwen3-ASR-1.7B (Apache-2.0). All 14 languages use the
-same weights and settings. The contextual adapters use up to 15 seconds of
-16 kHz mono audio, the last assistant message, and up to four preceding
-exchanges. They exclude the current user's transcript. Each prefix is scored
-independently because the pinned model's audio hook can mix features across
-clips in a batch. Keep layer compilation off to preserve the acoustic hooks.
+[ISSEN-EOT](https://huggingface.co/isseninc/issen-eot) v1.3 is a multilingual
+turn detector built on Voxtral-Mini-4B-Realtime, with a second audio encoder
+from Qwen3-ASR-1.7B (Apache-2.0). All 14 languages use the same weights and
+settings. The contextual adapters use up to 15 seconds of 16 kHz mono audio,
+the last assistant message, and up to four preceding exchanges. They exclude
+the current user's transcript. Each prefix is scored on its own, so padding in
+a batch cannot change a score. The model needs about 10 GB of GPU memory.
 
 ```bash
-python -m pip install -e . transformers==4.57.6 accelerate==1.12.0 peft
-python -m pip install --no-deps qwen-asr==0.0.6
+python -m pip install -e . transformers==5.27.1 mistral-common==1.13.1
 ```
 
 #### Streaming evaluation with elapsed silence

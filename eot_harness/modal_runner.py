@@ -136,12 +136,10 @@ ISSEN_EOT_IMAGE = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install(
         *COMMON_PACKAGES,
-        "accelerate==1.12.0",
+        "mistral-common==1.13.1",
         "torch==2.7.0",
-        "transformers==4.57.6",
+        "transformers==5.27.1",
     )
-    # ISSEN-EOT needs only the Qwen3-ASR model code from qwen-asr, not its inference toolkit.
-    .pip_install("qwen-asr==0.0.6", extra_options="--no-deps")
     .add_local_python_source("eot_harness", ignore=_ignore_local_python_source)
 )
 

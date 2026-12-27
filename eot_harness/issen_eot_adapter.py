@@ -12,7 +12,7 @@ from .languages import supports_any_benchmark_language
 from .streaming_stt import SAMPLE_RATE, build_event_prediction_rows, resample_audio
 
 DEFAULT_MODEL_ID = "isseninc/issen-eot"
-DEFAULT_REVISION = "ec7edd4ec63ca6b5feed00bef7aa7785530a5513"
+DEFAULT_REVISION = "160ec33249bf3585f89e1688930e1ecbde7052b2"  # v1.3
 DEFAULT_MAX_AUDIO_SEC = 15.0
 # The same pause schedule and logit adjustment for every language.
 PAUSE_CHECKS_S = (0.2, 0.4, 0.6, 0.8, 1.0)
@@ -51,8 +51,8 @@ class _IssenEot:
     def _logit(self, audio: dict, messages: list[dict], silence_s: float | None) -> float:
         wav = _mono_16k(audio, max_audio_sec=self.max_audio_sec)
         prompt, history = _extract_context(messages) if self.use_context else ("", [])
-        # Qwen ASR 0.0.6 calls the audio tower separately for each clip. The
-        # pinned predictor retains only the last hook output, so isolate calls.
+        # Score each prefix on its own, so padding to a longer clip in the same
+        # batch cannot change its result.
         logits = self.predictor.predict_batch_logits(
             wavs=[wav],
             srs=[SAMPLE_RATE],
@@ -182,11 +182,12 @@ def _load_issen_eot_predictor(
     spec.loader.exec_module(module)
 
     resolved_device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
-    # Keep compile_layers=False: per-layer torch.compile in PyTorch 2.6 corrupts
-    # register_forward_hook mid-layer acoustic taps and shifts finished-turn logits down.
+    # mono_only merges the single-channel adapters, which is faster and uses less
+    # memory. The benchmark never calls the two-channel mode.
     return module.IssenEotPredictor(
         repo_dir,
         device=resolved_device,
         compile_layers=False,
         cache_dir=cache_dir,
+        mono_only=True,
     )
