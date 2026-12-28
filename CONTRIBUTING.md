@@ -36,6 +36,11 @@ The adapter must follow these rules:
 - **Stay causal.** The score at a timestamp uses only the audio up to that
   timestamp. Do not send the words of the turn under judgement. Earlier
   `messages` are allowed as context.
+- **Disclose look-ahead first.** If your model or service uses audio after a
+  timestamp to score that timestamp, say so at the top of the pull request
+  description, and state how much later audio it uses. You can send the whole
+  turn in one request if each score is still causal. We trust what you state
+  here and do not audit each model for look-ahead.
 - **Pin the model.** Pin the weights revision or the API model name, and put
   it in `adapter_id`, so that a later run scores the same model.
 - **Set `display_name`.** The reports and the leaderboard show this name.
