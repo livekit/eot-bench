@@ -123,8 +123,10 @@ def pareto_envelope(pts: list[tuple[float, float]]) -> list[tuple[float, float]]
 
 
 def _to_rows(pts: list[tuple[float, float]], max_points: int) -> list[list[float]]:
+    # Do not round further: the site compares these values with the budget, so a
+    # cut-off rate of 5.005% stored as 5.00% would pass a 5% budget it exceeds.
     pts = downsample(pts, max_points)
-    return [[round(lat, 3), round(cut, 4)] for lat, cut in pts]
+    return [[round(lat, 9), round(cut, 9)] for lat, cut in pts]
 
 
 def read_frontier(tradeoff_path: str, max_points: int) -> Optional[list[list[float]]]:
