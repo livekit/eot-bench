@@ -1,0 +1,22 @@
+CONTRIBUTING.md
+  h_a827ab16c3c189 39-43
+README.md
+  h_a827ab16c3c189 875,964,991,1004,1008-1009
+scripts/export_web_data.py
+  h_a827ab16c3c189 126-127,129
+site/src/turn-detector/data.ts
+  h_a827ab16c3c189 5
+tests/test_export_web_data.py
+  h_a827ab16c3c189 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0c5456bc3dd647b18d39aac1d18effcf8a4e80d8",
+  "prompts": {},
+  "humans": {
+    "h_a827ab16c3c189": {
+      "author": "Chenghao Mou <chenghao.mou@livekit.io>"
+    }
+  }
+}
