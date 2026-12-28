@@ -872,7 +872,7 @@ set `P99TURN1_BACKBONE` and `P99TURN1_BACKBONE_SMALL` to local copies of the two
 speech encoders. The Modal `p99lab` preset builds an image with these packages:
 
 ```bash
-modal run eot_harness.modal_runner::run_predict \
+modal run -m eot_harness.modal_runner::run_predict \
   --config-json '{"path":"livekit/eot-bench-data","name":"en","split":"validation","revision":"ae834af9e9bddf73d1f550c190aaeb99bf31f523","adapter":"eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter","batch_size":64,"modal_preset":"p99lab"}'
 ```
 
@@ -961,7 +961,7 @@ done
 The equivalent Modal L4 run uses the `issen_eot` preset and requires `HF_TOKEN`.
 
 ```bash
-modal run eot_harness.modal_runner::run_predict --output-dir output/issen \
+modal run -m eot_harness.modal_runner::run_predict --output-dir output/issen \
   --config-json '{"path":"livekit/eot-bench-data","name":"all","split":"validation","revision":"ae834af9e9bddf73d1f550c190aaeb99bf31f523","adapter":"eot_harness.issen_eot_adapter:IssenEotStreamingAdapter","streaming":true,"modal_preset":"issen_eot"}'
 ```
 
@@ -988,7 +988,7 @@ the streaming and raw results separate.
 Run Modal-backed batch prediction jobs with the package-owned entrypoint:
 
 ```bash
-modal run eot_harness.modal_runner::run_predict \
+modal run -m eot_harness.modal_runner::run_predict \
   --config-json '{"path":"livekit/eot-bench-data","name":"all","split":"validation","adapter":"eot_harness.livekit_turn_detector_mini_adapter:LiveKitTurnDetectorMiniAdapter","modal_preset":"audio"}'
 ```
 
@@ -1001,11 +1001,11 @@ local `predict`, including the same span-set/model-run directory layout under
 Run VAP on an L4 GPU with its own dependency image:
 
 ```bash
-modal run eot_harness.modal_runner::run_predict \
+modal run -m eot_harness.modal_runner::run_predict \
   --config-json '{"path":"livekit/eot-bench-data","name":"en","split":"validation","adapter":"eot_harness.vap_adapter:VAPAdapter","batch_size":1,"modal_preset":"vap"}'
 ```
 
-The Modal runner currently calls the batch `predict` path, not
-`predict-streaming`.
+The Modal runner calls the batch `predict` path by default. For a streaming
+adapter, add `"streaming": true` to the config JSON to call `predict-streaming`.
 
 </details>
