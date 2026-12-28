@@ -159,11 +159,12 @@ def test_loader_uses_pinned_revision_and_compile_layers_false(
     repo_dir.mkdir()
     (repo_dir / "issen_eot.py").write_text(
         "class IssenEotPredictor:\n"
-        "    def __init__(self, ckpt_dir, *, device, compile_layers, cache_dir=None):\n"
+        "    def __init__(self, ckpt_dir, *, device, compile_layers, cache_dir=None, mono_only=False):\n"
         "        self.ckpt_dir = ckpt_dir\n"
         "        self.device = device\n"
         "        self.compile_layers = compile_layers\n"
-        "        self.cache_dir = cache_dir\n",
+        "        self.cache_dir = cache_dir\n"
+        "        self.mono_only = mono_only\n",
         encoding="utf-8",
     )
 
@@ -191,6 +192,7 @@ def test_loader_uses_pinned_revision_and_compile_layers_false(
     assert adapter.predictor.ckpt_dir == repo_dir
     assert adapter.predictor.device == "cpu"
     assert adapter.predictor.compile_layers is False
+    assert adapter.predictor.mono_only is True
 
 
 def test_loader_accepts_local_directory_without_download(
@@ -199,7 +201,7 @@ def test_loader_accepts_local_directory_without_download(
 ) -> None:
     (tmp_path / "issen_eot.py").write_text(
         "class IssenEotPredictor:\n"
-        "    def __init__(self, ckpt_dir, *, device, compile_layers, cache_dir=None):\n"
+        "    def __init__(self, ckpt_dir, *, device, compile_layers, cache_dir=None, mono_only=False):\n"
         "        self.ckpt_dir = ckpt_dir\n"
         "        self.device = device\n"
         "        self.compile_layers = compile_layers\n",

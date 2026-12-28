@@ -85,7 +85,8 @@ latency budget (best first). Lower is better on every metric:
 | Model | False cutoffs @ 300 ms | False cutoffs @ 600 ms | Latency @ 5% cutoff | Latency @ 10% cutoff |
 | --- | ---: | ---: | ---: | ---: |
 | **LiveKit Turn Detector v1.1** | **13.4%** | 7.5% | 810 ms | **414 ms** |
-| Smallest AI Controller v1 | 19.0% | **7.3%** | **736 ms** | 473 ms |
+| ISSEN-EOT v1.3 | 17.6% | **7.1%** | 875 ms | 488 ms |
+| Smallest AI Controller v1 | 19.0% | 7.3% | **736 ms** | 473 ms |
 | p99lab turn-1 | 19.3% | 8.7% | 912 ms | 529 ms |
 | Deepgram Flux | 22.3% | 13.5% | 1409 ms | 826 ms |
 | LiveKit Turn Detector v1.1-mini | 25.6% | 12.9% | 1124 ms | 738 ms |
@@ -922,29 +923,28 @@ with `revision=None` in the adapter constructor.
 
 ### ISSEN-EOT
 
-[ISSEN-EOT](https://huggingface.co/isseninc/issen-eot) is a 1.7B multilingual
-turn detector built on Qwen3-ASR-1.7B (Apache-2.0). All 14 languages use the
-same weights and settings. The contextual adapters use up to 15 seconds of
-16 kHz mono audio, the last assistant message, and up to four preceding
-exchanges. They exclude the current user's transcript. Each prefix is scored
-independently because the pinned model's audio hook can mix features across
-clips in a batch. Keep layer compilation off to preserve the acoustic hooks.
+[ISSEN-EOT](https://huggingface.co/isseninc/issen-eot) v1.3 is a multilingual
+turn detector built on Voxtral-Mini-4B-Realtime, with a second audio encoder
+from Qwen3-ASR-1.7B (Apache-2.0). All 14 languages use the same weights and
+settings. The contextual adapters use up to 15 seconds of 16 kHz mono audio,
+the last assistant message, and up to three preceding exchanges. They exclude
+the current user's transcript. Each prefix is scored on its own, so padding in
+a batch cannot change a score. The model needs about 10 GB of GPU memory.
 
 ```bash
-python -m pip install -e . transformers==4.57.6 accelerate==1.12.0 peft
-python -m pip install --no-deps qwen-asr==0.0.6
+python -m pip install -e . transformers==5.27.1 mistral-common==1.13.1
 ```
 
 #### Streaming evaluation with elapsed silence
 
 `IssenEotStreamingAdapter` uses the benchmark's pause start as the clock.
 It scores only audio available at 200, 400, 600, 800 and 1000 ms of a pause.
-At each completed step, it passes elapsed silence `s` in seconds to the model
-and returns `sigmoid(logit + 1.5 * (s - 0.2))`. This fixed adjustment raises
-confidence as silence continues. The score starts at zero for each pause and
-holds between updates and after the last one. Labels and the remaining pause
-duration are excluded from inference. The harness reports the trace on its
-usual 100 ms grid.
+At each completed step, it returns `sigmoid(logit + 1.5 * (s - 0.2))`, where
+`s` is the elapsed silence in seconds. The v1.3 model does not read `s`; only
+this fixed adjustment does. It raises confidence as silence continues. The
+score starts at zero for each pause and holds between updates and after the last
+one. Labels and the remaining pause duration are excluded from inference. The
+harness reports the trace on its usual 100 ms grid.
 
 ```bash
 eot-harness predict-streaming \
