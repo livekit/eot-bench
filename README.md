@@ -670,6 +670,7 @@ Built-in adapter examples:
 - `eot_harness.openai_realtime_adapter:OpenAIRealtime2Adapter`
 - `eot_harness.gradium_adapter:GradiumStreamingAdapter`
 - `eot_harness.baton_adapter:BatonAdapter`
+- `eot_harness.baton_adapter:BatonV3Adapter`
 - `eot_harness.smallest_turn_adapter:SmallestTurnAdapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1MiniAdapter`
@@ -707,6 +708,24 @@ judgement, and receives the full `p_eot` grid for the turn in one response.
 Scores are read at the 0.2s silence point, the same basis as the LiveKit and
 SmartTurn adapters. It requires `BATON_API_KEY` and targets
 `https://baton.joinin.ai` by default; set `BATON_BASE_URL` to override.
+
+`BatonV3Adapter` scores [Baton v3](https://joinin.ai/baton/), JoinIn AI's current
+hosted model, with the same request at `POST /v3/turn` and the same key. It sends
+the audio, the turn's language and the prior `messages`, never the words of the
+turn under judgement. No score point is set, so the metrics sweep the full score
+trace. It supports 13 of the 14 benchmark languages (all but Hindi)
+with one model and one set of settings. Baton v3 is proprietary and in an
+open-to-request beta (keys at hello@joinin.ai):
+
+```bash
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data \
+  --name all \
+  --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.baton_adapter:BatonV3Adapter \
+  --output-dir output
+```
 
 `SmallestTurnAdapter` scores each turn with one stateless
 `POST /v1/turn-taking/eot` to Smallest AI Controller v1, smallest.ai's hosted
