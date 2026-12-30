@@ -990,15 +990,16 @@ the streaming and raw results separate.
 
 ### Sprag Turns
 
-`SpragTurnsAdapter` scores with Sprag Turns, a hosted end-of-turn model served
-over a WebSocket (`wss://api.sprag.ai/v1/turns`, model `sprag-turns`). The
+`SpragTurnsAdapter` scores with [Sprag Turns](https://sprag.ai/docs/turns), a
+hosted end-of-turn model served over a WebSocket (`wss://api.sprag.ai/v1/turns`, model `sprag-turns`). The
 adapter supports all 14 benchmark languages. `SpragTurnsAdapter` opens each
 session in manual mode, scoring each grid point from the harness. Audio is
 streamed in chunks up to 100 ms long, with a `reading.request` on the scored
 grid points and corresponding `probability` reading from `reading.result`. It
 sends the last assistant message from `messages` as agent context, never the
 words of the turn under judgement. Metrics sweep the full score trace; the
-adapter does not set a fixed `score_point`.
+adapter does not set a fixed `score_point`. Sprag Turns is used under Sprag's
+[terms of service](https://sprag.ai/terms).
 
 The committed validation run covers all 14 languages: 186,166 prediction
 points across 7,342 turns, with no skipped turns, run against the public
