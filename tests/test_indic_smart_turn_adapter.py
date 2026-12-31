@@ -61,5 +61,5 @@ def test_window_is_always_eight_seconds(adapter):
 
 def test_identity_languages_and_repeated_scoring(adapter):
     assert adapter.adapter_id.endswith("-abc") and adapter.display_name == "Indic Smart Turn"
-    assert adapter.supports_language("en") and adapter.supports_language("hi") and not adapter.supports_language("fr")
+    assert len(adapter.languages) == 14 and all(adapter.supports_language(lang) for lang in ("en", "hi", "fr-FR", "zh")) and not adapter.supports_language("sv")
     assert getattr(adapter, "score_point", None) is None

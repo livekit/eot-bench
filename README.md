@@ -928,11 +928,15 @@ with `revision=None` in the adapter constructor.
 ### Indic Smart Turn
 
 `IndicSmartTurnAdapter` scores with [`adimyth/indic-smart-turn`](https://huggingface.co/adimyth/indic-smart-turn),
-a 20.3M-parameter audio-only model with open weights (BSD-2-Clause) for English
-and eleven Indian languages. It is a whisper-base encoder with a small
+an 87.7M-parameter audio-only model with open weights (BSD-2-Clause), trained on
+English and eleven Indian languages. It is a whisper-small encoder with a small
 classifier, trained with the [Pipecat Smart Turn v3](https://github.com/pipecat-ai/smart-turn)
-recipe; see the [code](https://github.com/adimyth/indic-smart-turn). Of the
-benchmark languages it supports English and Hindi. It ignores text history.
+recipe; see the [code](https://github.com/adimyth/indic-smart-turn). It ignores
+text history.
+
+The adapter supports all 14 benchmark languages. English and Hindi are in the
+training data. The other twelve are not, so their scores show how far the model
+carries over to languages it was not trained on.
 
 `IndicSmartTurnAdapter` is a streaming adapter. A voice agent asks the model
 once a pause has lasted 0.2 s and again every 0.1 s while the silence continues,
@@ -956,9 +960,9 @@ eot-harness predict-streaming \
   --output-dir output
 ```
 
-The first run downloads the weights (81 MB). Inference runs on the CPU. Use
-`--name hi` for Hindi. To run without downloads, pass a local `.onnx` file as
-`model_id` with `revision=None` in the adapter constructor.
+The first run downloads the weights (351 MB). Inference runs on the CPU. Use
+`--name all` for every benchmark language. To run without downloads, pass a
+local `.onnx` file as `model_id` with `revision=None` in the adapter constructor.
 
 ### ISSEN-EOT
 

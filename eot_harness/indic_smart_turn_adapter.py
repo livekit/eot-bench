@@ -9,13 +9,13 @@ from .smart_turn_adapter import _load_smart_turn_feature_extractor, _resample_au
 from .streaming_stt import build_event_prediction_rows
 
 DEFAULT_MODEL_ID = "adimyth/indic-smart-turn"
-DEFAULT_MODEL_FILENAME = "indic-smart-turn-base-fp32.onnx"
-DEFAULT_REVISION = "a53b59b52b9f9c4b7ac93611829c92e3f830bad2"
+DEFAULT_MODEL_FILENAME = "indic-smart-turn-small-fp32.onnx"
+DEFAULT_REVISION = "4f135d433a5b243d2c14cf50380493fe29f5c9b0"
 MIN_SILENCE_SEC = 0.2
 
 
 class IndicSmartTurnAdapter:
-    """Score user audio with Indic Smart Turn, an audio-only whisper-base encoder with a pooling classifier.
+    """Score user audio with Indic Smart Turn, an audio-only whisper-small encoder with a pooling classifier.
 
     A voice agent asks the model once a pause has lasted 0.2 s and again every
     0.1 s while the silence continues, and the adapter does the same. A pause
@@ -24,7 +24,8 @@ class IndicSmartTurnAdapter:
     """
 
     display_name = "Indic Smart Turn"
-    languages = ("en", "hi")
+    # Of these, only English and Hindi are in the training data. The other twelve show how far the model carries over.
+    languages = ("ar", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pt", "tr", "zh")
     concurrency = 1
 
     def __init__(self, *, model_id: str = DEFAULT_MODEL_ID, revision: str | None = DEFAULT_REVISION, model_filename: str = DEFAULT_MODEL_FILENAME, sample_rate: int = 16000, chunk_length_sec: float = 8.0) -> None:
