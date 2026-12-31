@@ -85,8 +85,9 @@ latency budget (best first). Lower is better on every metric:
 | Model | False cutoffs @ 300 ms | False cutoffs @ 600 ms | Latency @ 5% cutoff | Latency @ 10% cutoff |
 | --- | ---: | ---: | ---: | ---: |
 | **LiveKit Turn Detector v1.1** | **13.4%** | 7.5% | 810 ms | **414 ms** |
-| ISSEN-EOT v1.3 | 17.6% | **7.1%** | 875 ms | 488 ms |
-| Smallest AI Controller v1 | 19.0% | 7.3% | **736 ms** | 473 ms |
+| ISSEN-EOT v1.3 | 17.6% | 7.1% | 875 ms | 488 ms |
+| Smallest AI Controller v1 | 19.0% | 7.3% | 736 ms | 473 ms |
+| Sprag Turns | 19.0% | **6.8%** | **730 ms** | 457 ms |
 | p99lab turn-1 | 19.3% | 8.7% | 912 ms | 529 ms |
 | Deepgram Flux | 22.3% | 13.5% | 1409 ms | 826 ms |
 | LiveKit Turn Detector v1.1-mini | 25.6% | 12.9% | 1124 ms | 738 ms |
@@ -148,7 +149,7 @@ See [Evaluation Model](#evaluation-model) for the full methodology.
   with reference adapters for LiveKit Turn Detector v1.1 / v1.1-mini, Deepgram Flux,
   AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Smallest AI Controller v1,
   Soniox, OpenAI GPT Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini,
-  Inworld SAVA, and ISSEN-EOT.
+  Inworld SAVA, ISSEN-EOT, and Sprag Turns.
 - Reproducible prediction artifacts, policy-sweep metrics, Pareto frontiers,
   operating-point tables, and multilingual heatmaps committed under `output/`.
 - CLI commands for running a new adapter against one language or every supported
@@ -339,6 +340,7 @@ BATON_API_KEY=...
 # Smallest AI Controller v1: the key and the endpoint are both issued by smallest.ai.
 SMALLEST_TURN_API_KEY=...
 SMALLEST_TURN_BASE_URL=...
+SPRAG_API_KEY=...
 ```
 
 <details>
@@ -671,6 +673,7 @@ Built-in adapter examples:
 - `eot_harness.gradium_adapter:GradiumStreamingAdapter`
 - `eot_harness.baton_adapter:BatonAdapter`
 - `eot_harness.smallest_turn_adapter:SmallestTurnAdapter`
+- `eot_harness.sprag_turns_adapter:SpragTurnsAdapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1MiniAdapter`
 - `eot_harness.inworld_sava_adapter:InworldSavaAdapter`
@@ -733,6 +736,9 @@ Smallest AI does not offer its end-of-turn models as a standalone service; they
 run as part of its voice agents, [Hydra](https://smallest.ai/hydra) and
 [Atoms](https://smallest.ai/voice-agents). Smallest AI Controller v1 is used
 under smallest.ai's [terms of service](https://smallest.ai/terms-of-service).
+
+`SpragTurnsAdapter` scores each turn with the hosted Sprag Turns model; see
+[Sprag Turns](#sprag-turns).
 
 `P99LabTurn1Adapter` and `P99LabTurn1MiniAdapter` score each prediction with
 the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-1-and-turn-1-mini).
@@ -981,6 +987,41 @@ eot-harness predict \
 For each run, use `eot-harness compute-metrics` without `--score-point` so the
 standard threshold, action-delay and timeout sweep sees the full trace. Keep
 the streaming and raw results separate.
+
+### Sprag Turns
+
+`SpragTurnsAdapter` scores with [Sprag Turns](https://sprag.ai/docs/turns), a
+hosted end-of-turn model served over a WebSocket (`wss://api.sprag.ai/v1/turns`, model `sprag-turns`). The
+adapter supports all 14 benchmark languages. `SpragTurnsAdapter` opens each
+session in manual mode, scoring each grid point from the harness. Audio is
+streamed in chunks up to 100 ms long, with a `reading.request` on the scored
+grid points and corresponding `probability` reading from `reading.result`. It
+sends the last assistant message from `messages` as agent context, never the
+words of the turn under judgement. Metrics sweep the full score trace; the
+adapter does not set a fixed `score_point`. Sprag Turns is used under Sprag's
+[terms of service](https://sprag.ai/terms).
+
+The committed validation run covers all 14 languages: 186,166 prediction
+points across 7,342 turns, with no skipped turns, run against the public
+endpoint with 10 concurrent sessions. It uses dataset revision
+`ae834af9e9bddf73d1f550c190aaeb99bf31f523`. See the [English comparison](output/livekit__eot-bench-data__validation__min_silence_100ms/en/comparison/report.md)
+and [language comparison](output/livekit__eot-bench-data__validation__min_silence_100ms/language_comparison/report.md).
+
+The adapter requires `SPRAG_API_KEY`. Run English predictions:
+
+```bash
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data \
+  --name en \
+  --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.sprag_turns_adapter:SpragTurnsAdapter \
+  --output-dir output
+```
+
+Use `--name all` to evaluate all benchmark languages. Audio is streamed faster
+than real time with the committed run of 7,342 turns taking 29 minutes at 10
+concurrent sessions.
 
 <details>
 <summary><b>Modal Batch Prediction</b></summary>

@@ -11,6 +11,7 @@
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
 | ISSEN-EOT (streaming) | **14.1%** | **5.1%** |
+| Sprag Turns | 15.9% | 5.3% |
 | LiveKit Turn Detector v1.1 | 14.3% | 6.0% |
 | Soniox | - | 7.6% |
 | LiveKit Turn Detector v1.1-mini | 27.3% | 10.2% |
@@ -31,6 +32,7 @@
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
 | ISSEN-EOT (streaming) | **612 ms** | **391 ms** |
+| Sprag Turns | 624 ms | 409 ms |
 | LiveKit Turn Detector v1.1 | 648 ms | 408 ms |
 | Soniox | 851 ms | 473 ms |
 | LiveKit Turn Detector v1.1-mini | 908 ms | 622 ms |
@@ -49,6 +51,7 @@
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cutoff | 5.0% | ISSEN-EOT (streaming) | 0.613 | 4.6% | 86.0% | 0.840 | 0.300 | 2.000 |
+| Cutoff | 5.0% | Sprag Turns | 0.624 | 4.6% | 88.5% | 0.740 | 0.300 | 2.000 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.648 | 4.8% | 71.0% | 0.890 | 0.300 | 1.500 |
 | Cutoff | 5.0% | Soniox | 0.851 | 4.2% | 77.0% | 0.990 | 0.500 | 2.000 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1-mini | 0.908 | 4.8% | 84.0% | 0.330 | 0.700 | 2.000 |
@@ -61,6 +64,7 @@
 | Cutoff | 5.0% | VAP (silent agent) | 1.012 | 4.4% | 76.2% | 0.100 | 0.800 | 1.500 |
 | Cutoff | 5.0% | Deepgram Flux | 1.022 | 4.8% | 95.8% | 0.520 | 1.000 | 1.500 |
 | Cutoff | 10.0% | ISSEN-EOT (streaming) | 0.391 | 9.9% | 88.2% | 0.820 | 0.200 | 1.000 |
+| Cutoff | 10.0% | Sprag Turns | 0.409 | 9.7% | 92.5% | 0.680 | 0.200 | 1.500 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.408 | 9.9% | 74.0% | 0.860 | 0.200 | 1.000 |
 | Cutoff | 10.0% | Soniox | 0.473 | 9.5% | 76.5% | 0.990 | 0.200 | 1.000 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1-mini | 0.622 | 9.9% | 63.0% | 0.510 | 0.400 | 1.000 |
@@ -73,6 +77,7 @@
 | Cutoff | 10.0% | VAP (silent agent) | 0.718 | 9.7% | 73.8% | 0.090 | 0.500 | 1.000 |
 | Cutoff | 10.0% | Deepgram Flux | 0.672 | 9.9% | 94.5% | 0.640 | 0.600 | 1.500 |
 | Latency | 300ms | ISSEN-EOT (streaming) | 0.299 | 14.1% | 95.0% | 0.620 | 0.200 | 1.500 |
+| Latency | 300ms | Sprag Turns | 0.293 | 15.9% | 93.0% | 0.580 | 0.200 | 1.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.296 | 14.3% | 88.0% | 0.620 | 0.200 | 1.000 |
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
 | Latency | 300ms | LiveKit Turn Detector v1.1-mini | 0.298 | 27.3% | 87.8% | 0.280 | 0.200 | 1.000 |
@@ -85,6 +90,7 @@
 | Latency | 300ms | VAP (silent agent) | 0.260 | 50.3% | 99.0% | 0.020 | 0.200 | 1.000 |
 | Latency | 300ms | Deepgram Flux | 0.299 | 27.3% | 96.0% | 0.470 | 0.200 | 1.000 |
 | Latency | 600ms | ISSEN-EOT (streaming) | 0.599 | 5.1% | 84.8% | 0.860 | 0.200 | 2.000 |
+| Latency | 600ms | Sprag Turns | 0.588 | 5.3% | 89.8% | 0.720 | 0.300 | 2.000 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.593 | 6.0% | 82.8% | 0.760 | 0.300 | 2.000 |
 | Latency | 600ms | Soniox | 0.589 | 7.6% | 76.8% | 0.990 | 0.200 | 1.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1-mini | 0.598 | 10.2% | 57.5% | 0.550 | 0.300 | 1.000 |

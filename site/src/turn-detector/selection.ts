@@ -31,6 +31,7 @@ export type ChartColorToken =
   | 'chart15'
   | 'chart16'
   | 'chart17'
+  | 'chart18'
   | 'chartSuccess'
   | 'chartSerious'
   | 'chartModerate';

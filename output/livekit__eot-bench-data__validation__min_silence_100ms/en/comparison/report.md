@@ -10,9 +10,10 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency |
 | --- | --- | --- |
+| Sprag Turns | 19.0% | **6.8%** |
 | Smallest AI Controller v1 | 19.0% | 7.3% |
 | LiveKit Turn Detector v1.1 | **13.4%** | 7.5% |
-| ISSEN-EOT (streaming) | 17.6% | **7.1%** |
+| ISSEN-EOT (streaming) | 17.6% | 7.1% |
 | p99lab turn-1 | 19.3% | 8.7% |
 | Cartesia Ink 2 | - | - |
 | JoinIn AI Baton | 26.1% | 13.6% |
@@ -35,7 +36,8 @@
 
 | Model | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- |
-| Smallest AI Controller v1 | **736 ms** | 473 ms |
+| Sprag Turns | **730 ms** | 457 ms |
+| Smallest AI Controller v1 | 736 ms | 473 ms |
 | LiveKit Turn Detector v1.1 | 810 ms | **414 ms** |
 | ISSEN-EOT (streaming) | 875 ms | 488 ms |
 | p99lab turn-1 | 912 ms | 529 ms |
@@ -58,6 +60,7 @@
 
 | Type | Budget | Model | Mean Latency | Cutoff | Detect | Threshold | Action Delay | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cutoff | 5.0% | Sprag Turns | 0.730 | 4.7% | 92.0% | 0.790 | 0.200 | 2.500 |
 | Cutoff | 5.0% | Smallest AI Controller v1 | 0.736 | 5.0% | 96.5% | 0.860 | 0.200 | 3.500 |
 | Cutoff | 5.0% | LiveKit Turn Detector v1.1 | 0.810 | 4.9% | 92.8% | 0.490 | 0.600 | 3.500 |
 | Cutoff | 5.0% | ISSEN-EOT (streaming) | 0.875 | 5.0% | 88.9% | 0.890 | 0.400 | 3.500 |
@@ -75,6 +78,7 @@
 | Cutoff | 5.0% | VAP (silent agent) | 1.724 | 5.0% | 30.6% | 0.290 | 1.000 | 2.000 |
 | Cutoff | 5.0% | OpenAI GPT Realtime 2 | 2.000 | 2.9% | 0.0% | 1.000 | 0.200 | 2.000 |
 | Cutoff | 5.0% | Soniox | 2.000 | 2.9% | 0.0% | 1.000 | 0.200 | 2.000 |
+| Cutoff | 10.0% | Sprag Turns | 0.457 | 9.8% | 94.2% | 0.680 | 0.200 | 2.000 |
 | Cutoff | 10.0% | Smallest AI Controller v1 | 0.473 | 9.9% | 99.5% | 0.710 | 0.200 | 3.500 |
 | Cutoff | 10.0% | LiveKit Turn Detector v1.1 | 0.414 | 9.9% | 88.1% | 0.640 | 0.200 | 2.000 |
 | Cutoff | 10.0% | ISSEN-EOT (streaming) | 0.488 | 9.9% | 93.8% | 0.800 | 0.200 | 2.500 |
@@ -92,6 +96,7 @@
 | Cutoff | 10.0% | VAP (silent agent) | 1.048 | 10.0% | 98.7% | 0.040 | 1.000 | 2.000 |
 | Cutoff | 10.0% | OpenAI GPT Realtime 2 | 0.959 | 9.1% | 87.7% | 0.990 | 0.800 | 2.000 |
 | Cutoff | 10.0% | Soniox | 0.789 | 9.5% | 94.2% | 0.990 | 0.600 | 2.500 |
+| Latency | 300ms | Sprag Turns | 0.297 | 19.0% | 98.2% | 0.460 | 0.200 | 2.000 |
 | Latency | 300ms | Smallest AI Controller v1 | 0.300 | 19.0% | 99.8% | 0.400 | 0.200 | 3.000 |
 | Latency | 300ms | LiveKit Turn Detector v1.1 | 0.295 | 13.4% | 94.7% | 0.400 | 0.200 | 2.000 |
 | Latency | 300ms | ISSEN-EOT (streaming) | 0.298 | 17.6% | 98.1% | 0.530 | 0.200 | 2.500 |
@@ -109,6 +114,7 @@
 | Latency | 300ms | VAP (silent agent) | 0.291 | 63.5% | 99.9% | 0.020 | 0.200 | 2.000 |
 | Latency | 300ms | OpenAI GPT Realtime 2 | - | - | - | - | - | - |
 | Latency | 300ms | Soniox | - | - | - | - | - | - |
+| Latency | 600ms | Sprag Turns | 0.590 | 6.8% | 96.6% | 0.720 | 0.200 | 3.500 |
 | Latency | 600ms | Smallest AI Controller v1 | 0.591 | 7.3% | 98.6% | 0.800 | 0.200 | 3.500 |
 | Latency | 600ms | LiveKit Turn Detector v1.1 | 0.588 | 7.5% | 92.8% | 0.490 | 0.400 | 3.000 |
 | Latency | 600ms | ISSEN-EOT (streaming) | 0.595 | 7.1% | 91.5% | 0.860 | 0.200 | 2.500 |
@@ -135,6 +141,7 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- | --- | --- |
+| Sprag Turns | 18.2% | 7.2% | 746 ms | 490 ms |
 | Smallest AI Controller v1 | 17.1% | 6.8% | **690 ms** | 448 ms |
 | LiveKit Turn Detector v1.1 | **12.4%** | **6.4%** | 700 ms | **360 ms** |
 | ISSEN-EOT (streaming) | 17.7% | 6.8% | 782 ms | 470 ms |
@@ -160,6 +167,7 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- | --- | --- |
+| Sprag Turns | 12.1% | 3.4% | 475 ms | 338 ms |
 | Smallest AI Controller v1 | 9.5% | **3.1%** | 498 ms | 297 ms |
 | LiveKit Turn Detector v1.1 | **7.8%** | 4.1% | **462 ms** | **250 ms** |
 | ISSEN-EOT (streaming) | 8.1% | 3.3% | 477 ms | 253 ms |
@@ -185,8 +193,9 @@
 
 | Model | Best cutoff rate @ 0.3s latency | Best cutoff rate @ 0.6s latency | Best mean latency @ 5% cutoff | Best mean latency @ 10% cutoff |
 | --- | --- | --- | --- | --- |
+| Sprag Turns | 20.0% | **8.1%** | **897 ms** | **522 ms** |
 | Smallest AI Controller v1 | 32.4% | 14.2% | 1135 ms | 694 ms |
-| LiveKit Turn Detector v1.1 | **19.5%** | **10.8%** | **1096 ms** | **635 ms** |
+| LiveKit Turn Detector v1.1 | **19.5%** | 10.8% | 1096 ms | 635 ms |
 | ISSEN-EOT (streaming) | 29.2% | 13.8% | 1452 ms | 724 ms |
 | p99lab turn-1 | 28.3% | 13.2% | 1181 ms | 759 ms |
 | Cartesia Ink 2 | - | - | 2500 ms | 979 ms |
