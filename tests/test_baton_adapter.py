@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from eot_harness import baton_adapter as mod
-from eot_harness.baton_adapter import BatonAdapter, _is_transient_error, _prepare_pcm16_audio
+from eot_harness.baton_adapter import BatonAdapter, BatonV3Adapter, _is_transient_error, _prepare_pcm16_audio
 
 
 class FakeHTTP:
@@ -308,3 +308,46 @@ def test_concurrency_is_exposed_to_the_harness():
         BatonAdapter(concurrency=0)
     with pytest.raises(ValueError):
         BatonAdapter(timeout=0)
+
+
+# ---- Baton v3 -------------------------------------------------------------
+
+V3_BODY = {"model": "baton-v3", "events": [{"timestamp": 0.1, "p_eot": 0.1}, {"timestamp": 0.7, "p_eot": 0.8}]}
+
+
+def test_v3_posts_the_same_payload_plus_the_language_to_its_own_route(monkeypatch):
+    v1 = _install(monkeypatch, FakeHTTP())
+    _run(BatonAdapter(api_key="k"), _row())
+    v3 = _install(monkeypatch, FakeHTTP(V3_BODY))
+    _run(BatonV3Adapter(api_key="k"), _row(language="es"))
+    assert v1.url.endswith("/v1/turn")
+    assert v3.url.endswith("/v3/turn")
+    # The only addition is the turn's language, which the row carries before the turn starts.
+    assert "language" not in v1.payload
+    assert v3.payload == {**v1.payload, "language": "es"}
+    assert "leaked" not in json.dumps(v3.payload)
+
+
+def test_v3_scores_land_on_the_prediction_grid(monkeypatch):
+    _install(monkeypatch, FakeHTTP(V3_BODY))
+    rows = _run(BatonV3Adapter(api_key="k"), _row(language="es"))["prediction_rows"]
+    # The pause is 0.5 to 0.9 s: the event before it does not count, and the one inside it
+    # counts from its own time onwards, never earlier.
+    assert {r["p_eot"] for r in rows if r["timestamp"] < 0.7 - 1e-6} == {0.0}
+    assert {r["p_eot"] for r in rows if r["timestamp"] > 0.7 + 1e-6} == {0.8}
+
+
+def test_v3_refuses_scores_from_another_model(monkeypatch):
+    _install(monkeypatch, FakeHTTP({**V3_BODY, "model": "baton-v1"}))
+    with pytest.raises(RuntimeError, match="baton-v1"):
+        _run(BatonV3Adapter(api_key="k"), _row(language="es"))
+
+
+def test_v3_identity_and_languages():
+    v3 = BatonV3Adapter(api_key="k")
+    assert v3.adapter_id == "joinin/baton-v3"
+    assert v3.display_name == "JoinIn AI Baton v3"
+    assert v3.score_point is None
+    assert all(v3.supports_language(lang) for lang in ("en", "en-US", "es", "zh", "ar"))
+    assert not v3.supports_language("hi") and not v3.supports_language("xx")
+    assert BatonAdapter(api_key="k").score_point == 0.2

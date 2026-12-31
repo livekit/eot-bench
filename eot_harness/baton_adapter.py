@@ -1,4 +1,4 @@
-"""Streaming adapter for Baton, JoinIn AI's end-of-turn model.
+"""Streaming adapters for Baton, JoinIn AI's end-of-turn models.
 
 Baton is a hosted service; this adapter is a thin client for it.
 
@@ -26,7 +26,7 @@ from typing import Any
 import numpy as np
 
 from .io import DEFAULT_INFERENCE_INTERVAL, decode_audio
-from .languages import supports_any_benchmark_language
+from .languages import row_language, supports_any_benchmark_language
 from .streaming_stt import (
     SAMPLE_RATE,
     build_event_prediction_rows,
@@ -56,7 +56,9 @@ class BatonAdapter:
     """Scores a turn with one stateless POST to the Baton hosted API."""
 
     display_name = "JoinIn AI Baton"
-    score_point = 0.2
+    score_point: float | None = 0.2
+    turn_path = TURN_PATH
+    send_language = False
 
     def __init__(
         self,
@@ -125,6 +127,7 @@ class BatonAdapter:
                     pcm_bytes=pcm_bytes,
                     messages=messages,
                     inference_interval=inference_interval,
+                    language=row_language(row) if self.send_language else None,
                 )
                 break
             except Exception as exc:
@@ -158,6 +161,9 @@ class BatonAdapter:
             ),
         }
 
+    def _check_model(self, body: dict[str, Any]) -> None:
+        """Hook for a subclass that pins the model named in the response."""
+
     async def _score_events(
         self,
         *,
@@ -165,15 +171,18 @@ class BatonAdapter:
         pcm_bytes: bytes,
         messages: list[dict[str, str]],
         inference_interval: float,
+        language: str | None = None,
     ) -> list[dict[str, Any]]:
         aiohttp = _import_aiohttp()
-        url = f"{self._base_url}{TURN_PATH}"
+        url = f"{self._base_url}{self.turn_path}"
         payload = {
             "audio_pcm16_b64": base64.b64encode(pcm_bytes).decode("ascii"),
             "messages": messages,
             "inference_interval": float(inference_interval),
             "sample_rate": SAMPLE_RATE,
         }
+        if language:
+            payload["language"] = language
         timeout = aiohttp.ClientTimeout(total=self.timeout)
         async with aiohttp.ClientSession(timeout=timeout) as session:
             async with session.post(url, json=payload, headers={"X-API-Key": api_key}) as resp:
@@ -185,11 +194,39 @@ class BatonAdapter:
                     raise RuntimeError(f"Baton returned a non-JSON 200 response: {exc}") from exc
         if not isinstance(body, dict) or not isinstance(body.get("events"), list):
             raise RuntimeError(f"Baton response has no 'events' list: {str(body)[:400]}")
+        self._check_model(body)
         return [
             {"timestamp": float(e["timestamp"]), "p_eot": float(e["p_eot"])}
             for e in body["events"]
             if isinstance(e, dict) and e.get("timestamp") is not None and e.get("p_eot") is not None
         ]
+
+
+class BatonV3Adapter(BatonAdapter):
+    """Baton v3: the same stateless whole-turn call, at ``POST /v3/turn``, with the turn's language.
+
+    No ``score_point``: v3 scores through the whole pause, with no single reading
+    point, so the metrics sweep the full score trace.
+    """
+
+    display_name = "JoinIn AI Baton v3"
+    score_point = None
+    turn_path = "/v3/turn"
+    send_language = True
+    unsupported_languages = frozenset({"hi"})
+
+    def __init__(self, *, model: str = "baton-v3", **kwargs: Any) -> None:
+        super().__init__(model=model, **kwargs)
+
+    def supports_language(self, lang_code: str) -> bool:
+        lang = (lang_code or "").strip().lower().split("-")[0]
+        return super().supports_language(lang) and lang not in self.unsupported_languages
+
+    def _check_model(self, body: dict[str, Any]) -> None:
+        # The service names the model that scored the turn. Another one must not be
+        # published under this adapter's id.
+        if body.get("model") != self.model:
+            raise RuntimeError(f"Baton answered with model {body.get('model')!r}, expected {self.model!r}.")
 
 
 def _import_aiohttp():
