@@ -470,7 +470,7 @@ Streaming API adapters require their provider-specific credentials in
 `eot_harness/.env`, such as `LIVEKIT_API_KEY`/`LIVEKIT_API_SECRET`,
 `DEEPGRAM_API_KEY`, `ASSEMBLYAI_API_KEY`,
 `CARTESIA_API_KEY`, `SONIOX_API_KEY`, `XAI_API_KEY`, `SPEECHMATICS_API_KEY`,
-`OPENAI_API_KEY`, `GRADIUM_API_KEY`, `BATON_API_KEY`, or `SMALLEST_TURN_API_KEY`
+`OPENAI_API_KEY`, `GRADIUM_API_KEY`, `BATON_API_KEY`, `TRELIS_API_KEY`, or `SMALLEST_TURN_API_KEY`
 (with `SMALLEST_TURN_BASE_URL`).
 The AssemblyAI adapter also accepts `ASSEMBLY_API_KEY` and `ASSEMBLY_AI_KEY` as
 local aliases.
@@ -669,6 +669,7 @@ Built-in adapter examples:
 - `eot_harness.soniox_adapter:SonioxStreamingAdapter`
 - `eot_harness.openai_realtime_adapter:OpenAIRealtime2Adapter`
 - `eot_harness.gradium_adapter:GradiumStreamingAdapter`
+- `eot_harness.trelis_adapter:TrelisStreamingAsrAdapter`
 - `eot_harness.baton_adapter:BatonAdapter`
 - `eot_harness.smallest_turn_adapter:SmallestTurnAdapter`
 - `eot_harness.p99lab_turn_adapter:P99LabTurn1Adapter`
@@ -699,6 +700,28 @@ probability-valued `p_eot` score. The recommended end-of-turn condition is
 `inactivity_prob > 0.5`, which corresponds to the `0.5` threshold operating
 point in the harness metrics. It requires `GRADIUM_API_KEY` and targets
 `https://api.gradium.ai/api` by default.
+
+`TrelisStreamingAsrAdapter` streams 16kHz mono PCM16 turns in real time through
+[Trelis Streaming Transcription 2.5](https://trelis.com/api/streaming-asr)
+(`wss://api.trelis.com/v1/audio/transcriptions/stream`, `model=streaming-transcription`,
+which routes to live `streaming-transcription-2.5`, `turn_detection=auto`, proprietary
+hosted API) and records the calibrated `p_done` end-of-turn probability emitted on
+`turn.eager_end` and `turn.end` events at client arrival time. It reads only the turn's
+audio and language hint (never `words` or `messages`), supports all 14 benchmark
+languages (`ar`, `de`, `en`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pt`,
+`tr`, `zh`), and sets no fixed `score_point` so metrics sweep the full score trace.
+It requires `TRELIS_API_KEY` (and optionally `TRELIS_BASE_URL`) plus `websockets` and
+`librosa`:
+
+```bash
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data \
+  --name all \
+  --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.trelis_adapter:TrelisStreamingAsrAdapter \
+  --output-dir output
+```
 
 `BatonAdapter` scores each turn with one stateless `POST /v1/turn` to
 JoinIn AI Baton, a hosted end-of-turn model. It sends the 16kHz PCM16 audio
