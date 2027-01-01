@@ -148,7 +148,7 @@ See [Evaluation Model](#evaluation-model) for the full methodology.
   with reference adapters for LiveKit Turn Detector v1.1 / v1.1-mini, Deepgram Flux,
   AssemblyAI, Cartesia Ink 2, Gradium, JoinIn AI Baton, Smallest AI Controller v1,
   Soniox, OpenAI GPT Realtime, SmartTurn, ultraVAD, VAP, p99lab turn-1 / turn-1-mini,
-  Inworld SAVA, and ISSEN-EOT.
+  Inworld SAVA, ISSEN-EOT, and Indic Smart Turn.
 - Reproducible prediction artifacts, policy-sweep metrics, Pareto frontiers,
   operating-point tables, and multilingual heatmaps committed under `output/`.
 - CLI commands for running a new adapter against one language or every supported
@@ -309,7 +309,7 @@ python -m pip install -e ".[dev]"
 Runtime dependencies cover the core harness, Hugging Face dataset I/O, the
 Modal runner, plotting, and the Deepgram streaming client. `requirements.txt`
 mirrors those runtime dependencies for environments that prefer requirements
-files. The local LiveKit, Smart Turn, UltraVAD, VAP, p99lab, Inworld SAVA, and ISSEN-EOT model adapters import heavier
+files. The local LiveKit, Smart Turn, UltraVAD, VAP, p99lab, Inworld SAVA, ISSEN-EOT, and Indic Smart Turn model adapters import heavier
 model runtimes lazily, such as `livekit-local-inference`, `transformers`,
 `onnxruntime`, `torch`, and `torchaudio`. Install those separately for local
 model runs, or use the Modal runner presets, which build images with the needed
@@ -677,6 +677,7 @@ Built-in adapter examples:
 - `eot_harness.issen_eot_adapter:IssenEotStreamingAdapter`
 - `eot_harness.issen_eot_adapter:IssenEotAdapter`
 - `eot_harness.issen_eot_adapter:IssenEotAudioOnlyAdapter`
+- `eot_harness.indic_smart_turn_adapter:IndicSmartTurnAdapter`
 
 Streaming STT adapters produce `p_eot` from the provider's native endpointing
 surface. Deepgram Flux and AssemblyAI expose confidence-style scores. Soniox,
@@ -739,6 +740,9 @@ the open-weight p99lab models; see [p99lab turn-1 and turn-1-mini](#p99lab-turn-
 
 `InworldSavaAdapter` scores each turn with the open-weight Inworld SAVA
 model; see [Inworld SAVA](#inworld-sava).
+
+`IndicSmartTurnAdapter` scores each pause with the open-weight Indic Smart Turn
+model; see [Indic Smart Turn](#indic-smart-turn).
 
 Use `IssenEotStreamingAdapter` for [ISSEN-EOT](#issen-eot) with elapsed silence.
 The two batch adapters provide raw contextual and audio-only scores.
@@ -920,6 +924,45 @@ The first run downloads the weights (51 MB). CUDA is used when available;
 otherwise inference runs on the CPU. Use `--name all` to evaluate all benchmark
 languages. To run without downloads, pass a local weights file as `model_id`
 with `revision=None` in the adapter constructor.
+
+### Indic Smart Turn
+
+`IndicSmartTurnAdapter` scores with [`adimyth/indic-smart-turn`](https://huggingface.co/adimyth/indic-smart-turn),
+an 87.7M-parameter audio-only model with open weights (BSD-2-Clause), trained on
+English and eleven Indian languages. It is a whisper-small encoder with a small
+classifier, trained with the [Pipecat Smart Turn v3](https://github.com/pipecat-ai/smart-turn)
+recipe; see the [code](https://github.com/adimyth/indic-smart-turn). It ignores
+text history.
+
+The adapter supports all 14 benchmark languages. English and Hindi are in the
+training data. The other twelve are not, so their scores show how far the model
+carries over to languages it was not trained on.
+
+`IndicSmartTurnAdapter` is a streaming adapter. A voice agent asks the model
+once a pause has lasted 0.2 s and again every 0.1 s while the silence continues,
+and the adapter does the same. Each score uses the last 8 s of audio up to its
+own timestamp and no later audio. A timestamp before the first score of a pause
+gets `0.0`. Metrics sweep the full score trace; the adapter does not set a fixed
+`score_point`.
+
+The adapter pins the Hugging Face revision of the weights it loads. Install the
+runtime and run English predictions:
+
+```bash
+python -m pip install onnxruntime transformers
+
+eot-harness predict-streaming \
+  --path livekit/eot-bench-data \
+  --name en \
+  --split validation \
+  --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 \
+  --adapter eot_harness.indic_smart_turn_adapter:IndicSmartTurnAdapter \
+  --output-dir output
+```
+
+The first run downloads the weights (351 MB). Inference runs on the CPU. Use
+`--name all` for every benchmark language. To run without downloads, pass a
+local `.onnx` file as `model_id` with `revision=None` in the adapter constructor.
 
 ### ISSEN-EOT
 
