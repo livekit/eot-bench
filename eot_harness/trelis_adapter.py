@@ -1,4 +1,4 @@
-"""Streaming adapter for Trelis Streaming Transcription 2 hosted WebSocket API.
+"""Streaming adapter for Trelis Streaming Transcription 2.5 hosted WebSocket API.
 
 Replays each turn's 16 kHz mono PCM16 audio causally over
 ``wss://api.trelis.com/v1/audio/transcriptions/stream`` with ``turn_detection=auto``
@@ -37,12 +37,12 @@ from .streaming_stt import (
 
 DEFAULT_BASE_URL = "wss://api.trelis.com"
 STREAM_PATH = "/v1/audio/transcriptions/stream"
-DEFAULT_MODEL = "streaming-transcription-2"
+DEFAULT_MODEL = "streaming-transcription"
 DEFAULT_CONCURRENCY = 8
 DEFAULT_MAX_RETRIES = 3
 DEFAULT_CLOSE_TIMEOUT_S = 20.0
 
-# All 14 livekit/eot-bench languages are served natively by streaming-transcription-2.
+# All 14 livekit/eot-bench languages are served natively by streaming-transcription (2.5).
 TRELIS_SUPPORTED_LANGUAGES: frozenset[str] = frozenset(
     {"ar", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pt", "tr", "zh"}
 )
@@ -53,9 +53,9 @@ class _TrelisStreamError(RuntimeError):
 
 
 class TrelisStreamingAsrAdapter:
-    """Replay full turns through Trelis Streaming Transcription 2 and map p_done to span scores."""
+    """Replay full turns through Trelis Streaming Transcription 2.5 and map p_done to span scores."""
 
-    display_name = "Trelis Streaming Transcription 2"
+    display_name = "Trelis Streaming Transcription 2.5"
 
     def __init__(
         self,

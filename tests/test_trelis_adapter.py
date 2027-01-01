@@ -92,8 +92,8 @@ def _make_row(**over) -> _NoPeekRow:
 
 def test_identity_and_all_14_languages():
     adapter = TrelisStreamingAsrAdapter(api_key="tk_test")
-    assert adapter.adapter_id == "trelis/streaming-transcription-2"
-    assert adapter.display_name == "Trelis Streaming Transcription 2"
+    assert adapter.adapter_id == "trelis/streaming-transcription"
+    assert adapter.display_name == "Trelis Streaming Transcription 2.5"
     assert not hasattr(adapter, "score_point")
     for lang in TRELIS_SUPPORTED_LANGUAGES:
         assert adapter.supports_language(lang)
@@ -110,7 +110,7 @@ def test_predict_turn_maps_p_done_causally_without_peeking(monkeypatch):
 
     fake_ws = _FakeWebsocketsModule(
         [
-            (100.0, {"type": "connected", "model": "streaming-transcription-2"}),
+            (100.0, {"type": "connected", "model": "streaming-transcription-2.5"}),
             (101.2, {"type": "turn.eager_end", "audio_cursor_s": 0.98, "p_done": 0.25, "text": "hold"}),
             (101.45, {"type": "turn.resume", "audio_cursor_s": 1.45}),
             (102.2, {"type": "turn.eager_end", "audio_cursor_s": 1.98, "p_done": 0.91, "text": "done"}),
@@ -131,7 +131,7 @@ def test_predict_turn_maps_p_done_causally_without_peeking(monkeypatch):
 
     assert len(fake_ws.connect_calls) == 1
     call = fake_ws.connect_calls[0]
-    assert "model=streaming-transcription-2" in call["url"]
+    assert "model=streaming-transcription&" in call["url"] or call["url"].endswith("model=streaming-transcription")
     assert "language=en" in call["url"]
     assert "turn_detection=auto" in call["url"]
     assert call["kwargs"]["additional_headers"] == {"Authorization": "Bearer tk_live_test"}

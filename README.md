@@ -702,15 +702,16 @@ point in the harness metrics. It requires `GRADIUM_API_KEY` and targets
 `https://api.gradium.ai/api` by default.
 
 `TrelisStreamingAsrAdapter` streams 16kHz mono PCM16 turns in real time through
-[Trelis Streaming Transcription 2](https://trelis.com/api/streaming-asr)
-(`wss://api.trelis.com/v1/audio/transcriptions/stream`, `model=streaming-transcription-2`,
-`turn_detection=auto`, proprietary hosted API) and records the calibrated `p_done`
-end-of-turn probability emitted on `turn.eager_end` and `turn.end` events at client
-arrival time. It reads only the turn's audio and language hint (never `words` or
-`messages`), supports all 14 benchmark languages (`ar`, `de`, `en`, `es`, `fr`, `hi`,
-`id`, `it`, `ja`, `ko`, `nl`, `pt`, `tr`, `zh`), and sets no fixed `score_point` so
-metrics sweep the full score trace. It requires `TRELIS_API_KEY` (and optionally
-`TRELIS_BASE_URL`) plus `websockets` and `librosa`:
+[Trelis Streaming Transcription 2.5](https://trelis.com/api/streaming-asr)
+(`wss://api.trelis.com/v1/audio/transcriptions/stream`, `model=streaming-transcription`,
+which routes to live `streaming-transcription-2.5`, `turn_detection=auto`, proprietary
+hosted API) and records the calibrated `p_done` end-of-turn probability emitted on
+`turn.eager_end` and `turn.end` events at client arrival time. It reads only the turn's
+audio and language hint (never `words` or `messages`), supports all 14 benchmark
+languages (`ar`, `de`, `en`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pt`,
+`tr`, `zh`), and sets no fixed `score_point` so metrics sweep the full score trace.
+It requires `TRELIS_API_KEY` (and optionally `TRELIS_BASE_URL`) plus `websockets` and
+`librosa`:
 
 ```bash
 eot-harness predict-streaming \
